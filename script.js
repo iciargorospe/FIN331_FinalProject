@@ -25,13 +25,8 @@ fetch(DATA_URL)
       node.textContent = data.eligible_anomalies.toLocaleString();
     });
 
-    data.anomalies.forEach((anomaly) => {
-      const option = document.createElement("option");
-      option.value = anomaly.signal;
-      option.textContent = anomaly.label;
-      select.append(option);
-    });
-    select.value = data.anomalies[0].signal;
+    populateAnomalyOptions(data.anomalies);
+    select.value = data.anomalies.some((a) => a.signal === "Accruals") ? "Accruals" : data.anomalies[0].signal;
 
     renderOverview(data);
     renderTests(data);
@@ -47,6 +42,23 @@ fetch(DATA_URL)
   });
 
 select.addEventListener("change", renderSelected);
+document.querySelector("#anomaly-search").addEventListener("input", (event) => {
+  if (!window.explorerData) return;
+  const query = event.target.value.trim().toLowerCase();
+  const matching = window.explorerData.anomalies.filter((a) =>
+    [a.label, a.signal, a.economic_category, a.data_category].some((value) =>
+      String(value || "").toLowerCase().includes(query)
+    )
+  );
+  const previous = select.value;
+  populateAnomalyOptions(matching);
+  if (matching.length) {
+    select.value = matching.some((a) => a.signal === previous) ? previous : matching[0].signal;
+    renderSelected();
+  }
+  document.querySelector("#anomaly-match-count").textContent =
+    query ? `${matching.length} matching ${matching.length === 1 ? "anomaly" : "anomalies"}` : "";
+});
 document.querySelector("#test-filter").addEventListener("change", () => {
   showAllTests = false;
   renderTests(window.explorerData);
@@ -60,6 +72,17 @@ window.addEventListener("resize", () => {
   if (window.explorerData) renderChart(findSelected());
 });
 
+function populateAnomalyOptions(anomalies) {
+  select.replaceChildren();
+  anomalies.forEach((anomaly) => {
+    const option = document.createElement("option");
+    option.value = anomaly.signal;
+    option.textContent = anomaly.label;
+    select.append(option);
+  });
+  select.disabled = anomalies.length === 0;
+}
+
 function findSelected() {
   return window.explorerData.anomalies.find((item) => item.signal === select.value);
 }
@@ -67,11 +90,22 @@ function findSelected() {
 function renderSelected() {
   if (!window.explorerData) return;
   const anomaly = findSelected();
+  if (!anomaly) return;
   document.querySelector("#anomaly-title").textContent = anomaly.label;
   document.querySelector("#anomaly-description").textContent =
     `${anomaly.economic_category} · ${anomaly.data_category} · published ${anomaly.publication_year}`;
   renderChart(anomaly);
   renderSummary(anomaly);
+  const difference = anomaly.change_pp;
+  const direction = difference < 0 ? "lower" : difference > 0 ? "higher" : "unchanged";
+  const magnitude = Math.abs(difference).toFixed(2);
+  const significance = anomaly.test.significant_decline
+    ? "The decline remains statistically significant after correcting for multiple tests."
+    : anomaly.test.significant_increase
+      ? "The increase remains statistically significant after correcting for multiple tests."
+      : "This individual change is not statistically significant after correcting for multiple tests.";
+  document.querySelector("#anomaly-insight").textContent =
+    `For ${anomaly.label}, average monthly returns were ${direction} after publication by ${magnitude} percentage points compared with the original sample. ${significance} This comparison does not establish causation.`;
 }
 
 function formatPct(value) {
@@ -171,6 +205,9 @@ function renderTests(data) {
     link.className = "table-link";
     link.textContent = anomaly.label;
     link.addEventListener("click", () => {
+      document.querySelector("#anomaly-search").value = "";
+      document.querySelector("#anomaly-match-count").textContent = "";
+      populateAnomalyOptions(window.explorerData.anomalies);
       select.value = anomaly.signal;
       renderSelected();
       document.querySelector("#explorer").scrollIntoView({ behavior: "smooth" });
