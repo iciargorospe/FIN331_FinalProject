@@ -400,8 +400,8 @@ main section[id] { scroll-margin-top: 85px; }
 
 /* Align regression body copy with the P in its title, not the 03B marker. */
 #regression .intro-copy {
-  margin-left: 60px;
-  max-width: min(950px, calc(100% - 60px));
+  margin-left: 30px;
+  max-width: min(950px, calc(100% - 30px));
 }
 @media (max-width: 720px) {
   #regression .intro-copy {
