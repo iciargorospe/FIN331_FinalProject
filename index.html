@@ -12,29 +12,30 @@
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="FIN 331 project home">FIN <span>331</span></a>
     <nav aria-label="Main navigation">
-      <a href="#question">The question</a>
+      <a href="#question">The Question</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#explorer">Explorer</a>
       <a href="#robustness">Robustness</a>
       <a href="#data">Data</a>
       <a href="#limits">Limits</a>
+      <a href="https://github.com/iciargorospe/FIN331_FinalProject" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="page-title">
+    <section class="hero" id="question" aria-labelledby="page-title">
       <div class="hero-copy">
         <p class="eyebrow">FIN 331 · Final research · <span id="eligible-count">—</span> anomalies</p>
         <h1 id="page-title">Did academic research <em>kill</em> the anomalies?</h1>
         <p class="hero-deck">Do investment strategy returns decline after academic publication?</p>
       </div>
       <div class="hero-stamp" aria-hidden="true"><span>Research<br>question</span><strong>01</strong></div>
-      <div class="hero-foot"><span>Evidence, not a verdict</span><span>Open Asset Pricing · <span id="data-release"></span></span></div>
+      <div class="hero-foot"><span>Evidence, not a verdict</span><span id="data-release"></span></div>
     </section>
 
-    <section class="intro section-wrap" id="question">
-      <div class="section-heading"><span class="section-number">01</span><h2>What is an anomaly?</h2></div>
+    <section class="intro section-wrap" id="anomalies">
+      <div class="section-heading"><h2>What is an anomaly?</h2></div>
       <div class="intro-copy">
         <p>An anomaly is a pattern in stock returns that seems difficult to explain with standard financial theory. Researchers turn these patterns into investment strategies and test whether they persist.</p>
         <p>A <strong>long-short return</strong> is the return from holding stocks expected to do well while shorting stocks expected to do poorly. It is the difference between the two sides, reported here as a monthly percentage. If that difference shrinks after a strategy is published, it may be consistent with investors trading it away. It does not tell us why it shrank.</p>
@@ -45,7 +46,11 @@
     <section class="method-band" id="method">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">02</span><h2>Compare the right windows</h2></div>
-        <p class="section-lead">For each strategy, we compare returns across three distinct windows:</p>
+        <div class="method-intro">
+          <p>We started with <strong>212 Predictor signals</strong> from Open Asset Pricing. To make meaningful comparisons, we kept the <strong>209 anomalies</strong> with at least 24 monthly return observations in both the original research sample and after publication.</p>
+          <p><strong>Why three periods?</strong> Returns could start declining before a paper is published. Separating the years between the original study and publication helps us see <em>when</em> changes occur, rather than assuming publication caused them.</p>
+        </div>
+        <p class="section-lead">For each strategy, we compare monthly long-short returns across three periods:</p>
         <div class="timeline" aria-label="Three return comparison periods, with the publication year excluded">
           <div class="timeline-item sample"><span class="timeline-index">A</span><h3>Original research sample</h3><p>The years covered by the original study's reported sample, including both its first and last year.</p><span class="timeline-tag">In-sample</span></div>
           <div class="timeline-item gap"><span class="timeline-index">B</span><h3>Pre-publication gap</h3><p>The years after that sample ends and before the paper's publication year. We keep this interval separate.</p><span class="timeline-tag">Gap</span></div>
@@ -64,6 +69,25 @@
   <div class="intro-copy">
     <p>Across all <strong id="eligible-count-copy"></strong> eligible anomalies, average monthly long-short returns were lower after publication than in the original research samples. Returns declined overall, but this is descriptive evidence rather than a causal finding.</p>
     <p>In our preferred panel regression, the broad decline remains statistically significant. It does not detect an additional statistically significant decline specifically after publication. We do not claim that publication caused the observed declines.</p>
+  </div>
+
+  <figure class="results-figure" aria-labelledby="overview-chart-title">
+    <div class="results-figure-heading">
+      <h3 id="overview-chart-title">How average monthly returns changed</h3>
+      <span>Average return per month</span>
+    </div>
+    <div id="overview-bars" class="overview-bars" role="img" aria-label="Average monthly long-short returns in the original sample, pre-publication gap, and post-publication period">
+      <div class="overview-bar-row"><span>Original research sample</span><div class="overview-track"><div id="bar-original" class="overview-fill sample-fill"></div></div><strong id="bar-original-label">—</strong></div>
+      <div class="overview-bar-row"><span>Pre-publication gap</span><div class="overview-track"><div id="bar-gap" class="overview-fill gap-fill"></div></div><strong id="bar-gap-label">—</strong></div>
+      <div class="overview-bar-row"><span>Post-publication</span><div class="overview-track"><div id="bar-post" class="overview-fill post-fill"></div></div><strong id="bar-post-label">—</strong></div>
+    </div>
+    <figcaption>Each anomaly receives equal weight in these averages. Lower returns after publication do not establish that publication caused the decline.</figcaption>
+  </figure>
+
+  <div class="results-takeaway">
+    <span class="takeaway-eyebrow">Main finding</span>
+    <h3>Returns fell, but we cannot attribute that decline to publication.</h3>
+    <p>In our preferred regression, the overall decline remains statistically significant, but the additional change specifically after publication is not statistically significant. This does not prove publication has no effect.</p>
   </div>
 
   <div class="key-stat-grid" aria-label="Full-sample key statistics">
@@ -91,7 +115,10 @@
     <section class="method-band" id="inference">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">03A</span><h2>Individual tests and multiple testing</h2></div>
-        <p class="section-lead">Each anomaly was tested separately using a two-sided Newey-West test. Benjamini-Hochberg adjustment was then applied across all <span class="dynamic-count"></span> tests at the saved false discovery rate.</p>
+        <div class="analysis-intro">
+          <p>We tested each anomaly to see whether its average monthly return changed between the original sample and after publication. A <strong>p-value</strong> helps us judge whether a difference is statistically distinguishable from zero; we use 0.05 as our initial cutoff.</p>
+          <p>Because we ran <span class="dynamic-count"></span> separate tests, some could look significant just by chance. The <strong>Benjamini–Hochberg (BH) adjustment</strong> accounts for this multiple-testing problem using a 5% false discovery rate. We used two-sided tests with Newey–West standard errors (12 monthly lags).</p>
+        </div>
         <div class="stat-strip">
           <div><strong id="raw-significant">—</strong><span>significant before adjustment</span></div>
           <div><strong id="bh-significant">—</strong><span>BH-significant</span></div>
@@ -112,25 +139,30 @@
           <thead><tr><th>Anomaly</th><th>Original mean</th><th>Post mean</th><th>Change</th><th>Raw p</th><th>BH-adjusted p</th><th>Result</th></tr></thead>
           <tbody id="tests-table"></tbody>
         </table></div>
+        <div class="table-more-controls"><span id="test-rows-count" aria-live="polite"></span><button id="test-show-more" type="button" class="table-more-button" hidden>Show all matching anomalies</button></div>
       </div>
     </section>
 
     <section class="intro section-wrap" id="regression">
       <div class="section-heading"><span class="section-number">03B</span><h2>Panel regressions</h2></div>
       <div class="intro-copy">
-        <p>The preferred specification includes anomaly fixed effects and calendar-month fixed effects, with standard errors clustered by calendar month. The post-sample indicator captures the change after the original sample; the post-publication indicator captures the additional change after publication.</p>
-        <p>The combined coefficient gives the overall original-to-post-publication change. These are associations, not estimates of causal publication effects.</p>
+        <p>Our regression asks a more specific question: <strong>did returns fall further after publication, beyond the decline already seen after the original research sample?</strong> It separates the change from the original sample to the pre-publication gap from the additional change after publication.</p>
+        <p>Our preferred model accounts for differences between anomalies and for market-wide changes in each calendar month (anomaly and calendar-month fixed effects; standard errors clustered by calendar month). These are statistical associations, not proof of cause and effect.</p>
+      </div>
+      <div class="regression-guide">
+        <p><strong>How to read this table:</strong> “After original sample” compares the original sample with the gap before publication. “Additional after publication” compares the post-publication period with that gap. “Overall change” combines both changes.</p>
+        <p><strong>Key result:</strong> In the preferred model, the additional change after publication is about +0.01 percentage points per month (p = 0.8837), which is not statistically significant. The overall original-to-post decline is about −0.21 percentage points per month (p = 0.0111).</p>
       </div>
       <div class="table-scroll">
-        <table><thead><tr><th>Specification</th><th>Post-sample</th><th>Additional post-publication</th><th>Total original to post</th></tr></thead><tbody id="regression-table"></tbody></table>
+        <table><thead><tr><th>Model</th><th>After original sample</th><th>Additional after publication</th><th>Overall change</th></tr></thead><tbody id="regression-table"></tbody></table>
       </div>
-      <p class="table-note">Coefficients are percentage points per month. Values below the coefficient show p-values.</p>
+      <p class="table-note">Numbers are percentage-point changes in monthly returns (pp). P-values appear below estimates. “Preferred model” includes calendar-month fixed effects; both models include anomaly fixed effects.</p>
     </section>
 
     <section class="method-band" id="categories">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">03C</span><h2>Economic category comparisons</h2></div>
-        <p class="section-lead">Category comparisons are exploratory averages across <span id="category-count"></span> economic categories. They are not formal tests of differences between categories.</p>
+        <p class="section-lead">We grouped anomalies into <span id="category-count"></span> economic categories to see which types declined more. Among categories with at least five anomalies, momentum and liquidity showed relatively large average declines, while external financing had a smaller decline. These are descriptive comparisons, not formal tests of differences between categories.</p>
         <label for="category-filter">Show
           <select id="category-filter">
             <option value="large">Categories with at least 5 anomalies</option>
@@ -146,9 +178,9 @@
 
     <section class="explorer section-wrap" id="explorer">
       <div class="section-heading"><span class="section-number">04</span><h2>Explore all anomalies</h2></div>
+      <p class="explorer-description">Select a strategy to compare its returns before and after publication.</p>
       <div class="explorer-topline">
-        <p>Choose an anomaly to see its mean monthly long-short return by year and period-level summaries.</p>
-        <label for="anomaly-select">Anomaly <select id="anomaly-select" aria-label="Choose an anomaly"></select></label>
+        <div class="anomaly-picker"><label for="anomaly-search">Find a strategy <input id="anomaly-search" type="search" placeholder="Search 209 anomalies" autocomplete="off"></label><label for="anomaly-select">Anomaly <select id="anomaly-select" aria-label="Choose an anomaly"></select></label><span id="anomaly-match-count" class="picker-note" aria-live="polite"></span></div>
       </div>
       <div id="data-status" class="data-status" role="status" aria-live="polite"></div>
       <div id="explorer-content" hidden>
@@ -159,7 +191,8 @@
           <span><i class="legend-swatch post-swatch"></i>Post-publication</span>
         </div>
         <div class="chart-frame"><svg id="return-chart" role="img" aria-label="Annual average monthly long-short returns"></svg></div>
-        <p class="chart-caption">Each point is the arithmetic mean of the available monthly returns in that calendar year. Values are not compounded or annualized.</p>
+        <p class="chart-caption">Each point averages the monthly returns in that year (not annualized).</p>
+        <p class="explorer-insight" id="anomaly-insight" aria-live="polite"></p>
         <div class="stats-heading"><h3>Period summary</h3><span id="range-note"></span></div>
         <div class="table-scroll"><table>
           <thead><tr><th scope="col">Comparison period</th><th scope="col">Mean / month</th><th scope="col">Months</th></tr></thead>
@@ -172,12 +205,13 @@
     <section class="method-band" id="robustness">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">05</span><h2>Robustness and sensitivity</h2></div>
+        <p class="robust-intro"><strong>Do the results hold up under different assumptions?</strong> We checked different comparison windows, extreme returns, and statistical uncertainty. The broad decline generally remains, but the preferred regression still finds no statistically significant additional change after publication.</p>
 
         <div class="robust-grid">
           <article>
             <p class="eyebrow">Equal-length windows</p>
             <h3>Same number of observations</h3>
-            <p>For every anomaly, we compared the last N original-sample observations with the first N post-publication observations, where N was the smaller sample size.</p>
+            <p>We compared equally many months before and after publication for each anomaly, using the last original-sample months and first post-publication months.</p>
             <div class="stat-strip compact">
               <div><strong id="equal-declined">—</strong><span>declines</span></div>
               <div><strong id="equal-bh">—</strong><span>BH-significant declines</span></div>
@@ -188,7 +222,7 @@
           <article>
             <p class="eyebrow">Hypothetical trading costs</p>
             <h3>Economic sensitivity, not actual trading difficulty</h3>
-            <p>We subtract <strong>assumed</strong> monthly costs from post-publication gross returns. These scenarios are hypothetical and do not directly test trading difficulty or implementation costs.</p>
+            <p>We subtract <strong>hypothetical</strong> monthly trading costs to see how much profitability might remain. These are not measured costs or a direct test of trading difficulty.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Monthly assumption</th><th>Average net return</th><th>Anomalies with positive net returns</th></tr></thead>
               <tbody id="costs-table"></tbody>
@@ -198,7 +232,7 @@
           <article>
             <p class="eyebrow">Winsorized returns</p>
             <h3>Preferred panel regression</h3>
-            <p>Monthly returns were capped at pooled 1st and 99th percentiles, then the preferred model was rerun. The cutoffs and capped-observation counts come directly from the saved robustness output.</p>
+            <p>We limited extremely high and low monthly returns (at the 1st and 99th percentiles), then reran our preferred regression.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Coefficient</th><th>Original</th><th>Winsorized</th><th>Winsorized p</th></tr></thead>
               <tbody id="wins-table"></tbody>
@@ -208,7 +242,7 @@
           <article>
             <p class="eyebrow">Two-way clustering</p>
             <h3>Uncertainty across anomalies and time</h3>
-            <p>We compare calendar-month-only clustering with two-way clustering by anomaly and calendar month. The coefficients are unchanged.</p>
+            <p>We recalculated statistical uncertainty while accounting for similarities both within anomalies and across months. The estimated changes stay the same.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Coefficient</th><th>Month-only p</th><th>Two-way p</th></tr></thead>
               <tbody id="cluster-table"></tbody>
@@ -221,7 +255,7 @@
     <section class="intro section-wrap" id="data">
       <div class="section-heading"><span class="section-number">06</span><h2>Data and downloads</h2></div>
       <div class="intro-copy">
-        <p>Data source: the October 2026 Open Asset Pricing release (<strong>202610</strong>), accessed with the <code>openassetpricing</code> Python package. We use published-signal metadata and monthly long-short returns from the original-paper portfolio collection.</p>
+        <p>We use the October 2026 <a href="https://www.openassetpricing.com/" target="_blank" rel="noopener noreferrer">Open Asset Pricing</a> release (<strong>202610</strong>). It provides publication dates by year, original research sample periods, economic categories, and monthly long-short portfolio returns. Our code and reproducibility instructions are available on <a href="https://github.com/iciargorospe/FIN331_FinalProject" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
       <div class="download-grid">
         <a href="outputs/full_sample_summary.csv" download>Full-sample summary <span>CSV</span></a>
@@ -240,14 +274,14 @@
         <div class="section-heading"><span class="section-number">07</span><h2>Limitations</h2></div>
         <div class="limits-copy">
           <p class="prototype-label">Full-sample results · Associational evidence</p>
-          <p>The project uses only anomalies meeting the saved eligibility rule. Publication year observations and observations before the original research sample are excluded because exact publication dates and common evaluation windows are unavailable.</p>
-          <p>Original-sample selection, different portfolio implementations, changing market conditions, data updates, and implementation choices may affect returns. Category comparisons are exploratory. Trading-cost scenarios are hypothetical; we have not directly tested actual trading difficulty or combined a direct trading-cost dataset with these returns.</p>
-          <p>Lower returns overall do not establish that publication caused the decline. In particular, the preferred panel regression identifies no additional statistically significant decline specifically after publication.</p>
+          <p>We study 209 eligible Predictor anomalies, not every strategy in the database. We exclude returns before each original research sample and during the publication year because exact publication dates are unavailable.</p>
+          <p>The original studies may have selected unusually strong historical results. Market conditions, portfolio construction, and sample differences can also affect returns. Category comparisons are descriptive, and our assumed trading costs are not measurements of actual trading difficulty.</p>
+          <p><strong>Bottom line:</strong> Returns declined, but our preferred regression did not find a statistically significant additional decline after publication. We cannot conclude that publication caused the decline, or that publication has no effect.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>FIN 331 · Group project</span><span>Data: <a href="https://www.openassetpricing.com/">Open Asset Pricing</a> · <span id="data-release-footer"></span></span><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer"><span>Lehigh University · FIN 331 · Team 7</span><span>Source: <a href="https://www.openassetpricing.com/">Open Asset Pricing</a> · October 2026</span><span><a href="https://github.com/iciargorospe/FIN331_FinalProject">Code on GitHub</a> · <a href="#top">Back to top ↑</a></span></footer>
 </body>
 </html>

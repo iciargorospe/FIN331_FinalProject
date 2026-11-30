@@ -18,7 +18,6 @@ fetch(DATA_URL)
   .then((data) => {
     window.explorerData = data;
     document.querySelector("#data-release").textContent = data.data_release;
-    document.querySelector("#data-release-footer").textContent = data.data_release;
     document.querySelectorAll(".dynamic-count").forEach((node) => {
       node.textContent = data.eligible_anomalies.toLocaleString();
     });
@@ -26,13 +25,8 @@ fetch(DATA_URL)
       node.textContent = data.eligible_anomalies.toLocaleString();
     });
 
-    data.anomalies.forEach((anomaly) => {
-      const option = document.createElement("option");
-      option.value = anomaly.signal;
-      option.textContent = anomaly.label;
-      select.append(option);
-    });
-    select.value = data.anomalies[0].signal;
+    populateAnomalyOptions(data.anomalies);
+    select.value = data.anomalies.some((a) => a.signal === "Accruals") ? "Accruals" : data.anomalies[0].signal;
 
     renderOverview(data);
     renderTests(data);
@@ -48,11 +42,46 @@ fetch(DATA_URL)
   });
 
 select.addEventListener("change", renderSelected);
-document.querySelector("#test-filter").addEventListener("change", () => renderTests(window.explorerData));
+document.querySelector("#anomaly-search").addEventListener("input", (event) => {
+  if (!window.explorerData) return;
+  const query = event.target.value.trim().toLowerCase();
+  const matching = window.explorerData.anomalies.filter((a) =>
+    [a.label, a.signal, a.economic_category, a.data_category].some((value) =>
+      String(value || "").toLowerCase().includes(query)
+    )
+  );
+  const previous = select.value;
+  populateAnomalyOptions(matching);
+  if (matching.length) {
+    select.value = matching.some((a) => a.signal === previous) ? previous : matching[0].signal;
+    renderSelected();
+  }
+  document.querySelector("#anomaly-match-count").textContent =
+    query ? `${matching.length} matching ${matching.length === 1 ? "anomaly" : "anomalies"}` : "";
+});
+document.querySelector("#test-filter").addEventListener("change", () => {
+  showAllTests = false;
+  renderTests(window.explorerData);
+});
+document.querySelector("#test-show-more").addEventListener("click", () => {
+  showAllTests = !showAllTests;
+  renderTests(window.explorerData);
+});
 document.querySelector("#category-filter").addEventListener("change", () => renderCategories(window.explorerData));
 window.addEventListener("resize", () => {
   if (window.explorerData) renderChart(findSelected());
 });
+
+function populateAnomalyOptions(anomalies) {
+  select.replaceChildren();
+  anomalies.forEach((anomaly) => {
+    const option = document.createElement("option");
+    option.value = anomaly.signal;
+    option.textContent = anomaly.label;
+    select.append(option);
+  });
+  select.disabled = anomalies.length === 0;
+}
 
 function findSelected() {
   return window.explorerData.anomalies.find((item) => item.signal === select.value);
@@ -61,21 +90,39 @@ function findSelected() {
 function renderSelected() {
   if (!window.explorerData) return;
   const anomaly = findSelected();
+  if (!anomaly) return;
   document.querySelector("#anomaly-title").textContent = anomaly.label;
   document.querySelector("#anomaly-description").textContent =
     `${anomaly.economic_category} · ${anomaly.data_category} · published ${anomaly.publication_year}`;
   renderChart(anomaly);
   renderSummary(anomaly);
+  const difference = anomaly.change_pp;
+  const direction = difference < 0 ? "lower" : difference > 0 ? "higher" : "unchanged";
+  const magnitude = Math.abs(difference).toFixed(2);
+  const significance = anomaly.test.significant_decline
+    ? "The decline remains statistically significant after correcting for multiple tests."
+    : anomaly.test.significant_increase
+      ? "The increase remains statistically significant after correcting for multiple tests."
+      : "This individual change is not statistically significant after correcting for multiple tests.";
+  document.querySelector("#anomaly-insight").textContent =
+    `For ${anomaly.label}, average monthly returns were ${direction} after publication by ${magnitude} percentage points compared with the original sample. ${significance} This comparison does not establish causation.`;
 }
 
 function formatPct(value) {
-  return value == null ? "—" : `${value.toFixed(2)}%`;
+  if (value == null) return "—";
+  const rounded = Math.abs(value) < 0.005 ? 0 : value;
+  return `${rounded.toFixed(2)}%`;
 }
 
 function formatP(value) {
   if (value == null) return "—";
   if (value < 0.0001) return "<0.0001";
   return value.toFixed(4);
+}
+
+function formatPLabel(value) {
+  const formatted = formatP(value);
+  return formatted.startsWith("<") ? `p ${formatted}` : `p = ${formatted}`;
 }
 
 function formatPP(value) {
@@ -102,6 +149,21 @@ function renderOverview(data) {
   const desc = data.descriptive;
   document.querySelector("#original-average").textContent = formatPct(desc.original_average_pct);
   document.querySelector("#post-average").textContent = formatPct(desc.post_average_pct);
+  const chartPeriods = [
+    ["original", desc.original_average_pct],
+    ["gap", desc.gap_average_pct],
+    ["post", desc.post_average_pct],
+  ];
+  const chartMax = Math.max(0, ...chartPeriods.map(([, value]) => value));
+  chartPeriods.forEach(([name, value]) => {
+    document.querySelector(`#bar-${name}`).style.width =
+      `${chartMax > 0 ? (Math.max(0, value) / chartMax) * 100 : 0}%`;
+    document.querySelector(`#bar-${name}-label`).textContent = formatPct(value);
+  });
+  document.querySelector("#overview-bars").setAttribute(
+    "aria-label",
+    `Equal-weighted mean monthly returns: original research sample ${formatPct(desc.original_average_pct)}, pre-publication gap ${formatPct(desc.gap_average_pct)}, post-publication ${formatPct(desc.post_average_pct)}.`
+  );
   document.querySelector("#declined-count").textContent =
     `${desc.declined_count.toLocaleString()} / ${data.eligible_anomalies.toLocaleString()}`;
 
@@ -116,6 +178,8 @@ function renderOverview(data) {
   document.querySelector("#bh-declines").textContent = data.individual_tests.bh_declines.toLocaleString();
 }
 
+let showAllTests = false;
+
 function renderTests(data) {
   const filter = document.querySelector("#test-filter").value;
   const filtered = data.anomalies.filter((anomaly) => {
@@ -125,7 +189,13 @@ function renderTests(data) {
     if (filter === "unsignificant") return !test.significant_after_BH;
     return true;
   });
-  appendRows("#tests-table", filtered.map((anomaly) => {
+  const visible = showAllTests ? filtered : filtered.slice(0, 15);
+  const count = document.querySelector("#test-rows-count");
+  count.textContent = `Showing ${visible.length} of ${filtered.length} matching anomalies`;
+  const moreButton = document.querySelector("#test-show-more");
+  moreButton.hidden = filtered.length <= 15;
+  moreButton.textContent = showAllTests ? "Show first 15" : "Show all matching anomalies";
+  appendRows("#tests-table", visible.map((anomaly) => {
     const test = anomaly.test;
     const result = test.significant_decline
       ? "BH-significant decline"
@@ -137,6 +207,9 @@ function renderTests(data) {
     link.className = "table-link";
     link.textContent = anomaly.label;
     link.addEventListener("click", () => {
+      document.querySelector("#anomaly-search").value = "";
+      document.querySelector("#anomaly-match-count").textContent = "";
+      populateAnomalyOptions(window.explorerData.anomalies);
       select.value = anomaly.signal;
       renderSelected();
       document.querySelector("#explorer").scrollIntoView({ behavior: "smooth" });
@@ -155,10 +228,10 @@ function renderTests(data) {
 
 function renderRegressions(data) {
   const rows = data.regressions.map((item) => [
-    item.model,
-    `${formatPP(item.post_sample.coefficient)}\np = ${formatP(item.post_sample.p_value)}`,
-    `${formatPP(item.post_publication.coefficient)}\np = ${formatP(item.post_publication.p_value)}`,
-    `${formatPP(item.total.coefficient)}\np = ${formatP(item.total.p_value)}`,
+    item.model === "With Month FE" ? "Preferred model (with month controls)" : "Without month controls",
+    `${formatPP(item.post_sample.coefficient)}\n${formatPLabel(item.post_sample.p_value)}`,
+    `${formatPP(item.post_publication.coefficient)}\n${formatPLabel(item.post_publication.p_value)}`,
+    `${formatPP(item.total.coefficient)}\n${formatPLabel(item.total.p_value)}`,
   ]);
   appendRows("#regression-table", rows);
 }

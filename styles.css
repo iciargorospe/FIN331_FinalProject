@@ -263,3 +263,176 @@ td:first-child { font-weight: 700; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Full-sample visual explanation */
+.results-figure, .results-takeaway { grid-column: 1 / -1; }
+.results-figure { margin: 26px 0 0; padding: 28px 30px; border: 1px solid var(--rule); background: var(--paper); }
+.results-figure-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 23px; }
+.results-figure-heading h3 { margin: 0; color: var(--navy); font: 400 24px/1.2 var(--serif); }
+.results-figure-heading span { color: var(--muted); font-size: 12px; }
+.overview-bars { display: grid; gap: 18px; }
+.overview-bar-row { display: grid; grid-template-columns: minmax(165px, 1fr) minmax(120px, 2fr) 68px; align-items: center; gap: 16px; }
+.overview-bar-row > span { color: var(--navy); font-size: 13px; }
+.overview-bar-row strong { font-size: 17px; color: var(--navy); font-variant-numeric: tabular-nums; text-align: right; }
+.overview-track { height: 25px; background: #e9ece7; }
+.overview-fill { height: 100%; width: 0; transition: width .3s ease; }
+.sample-fill { background: var(--teal); }
+.gap-fill { background: var(--gold); }
+.post-fill { background: var(--navy); }
+.results-figure figcaption { margin-top: 22px; color: var(--muted); font-size: 12px; }
+.results-takeaway { margin-top: 18px; padding: 23px 28px; border-left: 4px solid var(--teal); background: #e8eee8; }
+.takeaway-eyebrow { color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.results-takeaway h3 { margin: 7px 0; color: var(--navy); font: 400 25px/1.3 var(--serif); }
+.results-takeaway p { max-width: 800px; margin: 0; font-size: 14px; color: #42575e; }
+@media (max-width: 720px) {
+  .results-figure { padding: 20px 17px; }
+  .results-figure-heading { display: block; }
+  .results-figure-heading span { display: block; margin-top: 7px; }
+  .overview-bar-row { grid-template-columns: 1fr 68px; gap: 6px 12px; }
+  .overview-bar-row > span { grid-column: 1 / -1; }
+  .overview-track { grid-column: 1; }
+  .results-takeaway { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-fill { transition: none; }
+}
+
+/* Keep the complete regression table at full section width instead of its grid's narrow first column. */
+#regression .table-scroll,
+#regression .table-note {
+  grid-column: 1 / -1;
+}
+#regression .table-scroll { margin-top: 18px; }
+#regression table { min-width: 680px; }
+#regression th:not(:first-child),
+#regression td:not(:first-child) { text-align: center; }
+#regression td:not(:first-child) { white-space: pre-line; line-height: 1.7; }
+#regression th { white-space: normal; line-height: 1.4; }
+
+/* Keep the individual-tests table readable without forcing a 209-row scroll. */
+.table-more-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0 0; color: var(--muted); font-size: 13px; }
+.table-more-button { padding: 10px 15px; border: 1px solid var(--teal); background: var(--paper); color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }
+.table-more-button:hover, .table-more-button:focus-visible { background: var(--teal-soft); }
+
+/* Plain-language explanations, retaining the site's editorial layout. */
+.method-intro { max-width: 900px; margin: -12px 0 27px 38px; color: #42575e; }
+.method-intro p { margin: 0 0 12px; }
+.method-intro + .section-lead { margin-top: 0; margin-bottom: 25px; }
+.analysis-intro { max-width: 1000px; margin: -10px 0 25px 38px; color: #42575e; }
+.analysis-intro p { margin: 0 0 12px; }
+.regression-guide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 8px 0 0; padding: 20px 24px; background: #e8eee8; border-left: 3px solid var(--teal); }
+.regression-guide p { margin: 0; color: #42575e; font-size: 14px; }
+@media (max-width: 720px) {
+  .method-intro, .analysis-intro { margin-left: 0; }
+  .regression-guide { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+}
+
+/* Searchable anomaly explorer and short, interpretation-first robustness intro. */
+.anomaly-picker { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 12px 18px; }
+.anomaly-picker label { align-items: flex-start; flex-direction: column; gap: 5px; }
+.anomaly-picker input { width: min(270px, 70vw); padding: 10px 12px; border: 1px solid #99aaa7; background: var(--paper); color: var(--navy); font: inherit; }
+.anomaly-picker select { width: min(270px, 70vw); max-width: 270px; }
+.picker-note { flex-basis: 100%; text-align: right; color: var(--muted); font-size: 12px; }
+.explorer-insight { margin: 21px 0 0; padding: 16px 20px; border-left: 3px solid var(--teal); background: #e8eee8; color: var(--navy); font-size: 14px; }
+.robust-intro { max-width: 930px; margin: -8px 0 28px 38px; color: #42575e; }
+@media (max-width: 720px) {
+  .anomaly-picker { justify-content: flex-start; width: 100%; }
+  .anomaly-picker label, .anomaly-picker input, .anomaly-picker select { width: 100%; max-width: 100%; }
+  .picker-note { text-align: left; }
+  .robust-intro { margin-left: 0; }
+}
+
+/* Explorer: keep the introduction directly below its title and controls together. */
+.explorer-description { max-width: 680px; margin: -9px 0 23px; color: #4c6065; }
+#explorer .explorer-topline { display: block; margin: 0 0 34px; }
+#explorer .anomaly-picker { justify-content: flex-start; align-items: flex-end; gap: 12px 18px; }
+#explorer .anomaly-picker label { min-width: 230px; }
+#explorer .anomaly-picker input,
+#explorer .anomaly-picker select { width: 270px; max-width: 100%; }
+#explorer .picker-note { flex-basis: auto; align-self: end; margin-bottom: 11px; text-align: left; }
+@media (max-width: 720px) {
+  #explorer .anomaly-picker label { min-width: 0; flex: 1 1 100%; }
+  #explorer .anomaly-picker input,
+  #explorer .anomaly-picker select { width: 100%; }
+  #explorer .picker-note { flex-basis: 100%; margin-bottom: 0; }
+}
+
+/* Final navigation and footer polish. */
+.site-header nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+.site-header nav a:focus-visible, .site-footer a:focus-visible { outline: 2px solid #91d4c7; outline-offset: 4px; }
+.site-footer { flex-wrap: wrap; align-items: center; }
+#data .intro-copy a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 880px) {
+  .site-header { align-items: flex-start; flex-direction: column; padding-top: 15px; padding-bottom: 15px; gap: 9px; }
+  .site-header nav { justify-content: flex-start; column-gap: 18px; row-gap: 8px; }
+}
+
+/* Long-page navigation: persistent access without covering section headings. */
+.site-header { position: sticky; top: 0; z-index: 50; }
+main section[id] { scroll-margin-top: 85px; }
+#question { scroll-margin-top: 0; }
+@media (max-width: 880px) {
+  main section[id] { scroll-margin-top: 120px; }
+}
+
+/* Regression section: align its introduction with the heading, not an empty left column. */
+#regression { display: block; }
+#regression .section-heading { margin-bottom: 20px; }
+#regression .intro-copy { max-width: 950px; margin-bottom: 26px; }
+#regression .intro-copy p:last-child { margin-bottom: 0; }
+#regression .regression-guide { margin-top: 0; }
+
+/* Category summary: use the content width more naturally. */
+#categories .section-lead { max-width: 1020px; margin-bottom: 30px; }
+@media (max-width: 720px) {
+  #categories .section-lead { margin-left: 0; }
+}
+
+/* Final spacing: slimmer sticky header without reducing navigation type size. */
+@media (min-width: 881px) {
+  .site-header { min-height: 56px; }
+  main section[id] { scroll-margin-top: 70px; }
+  #question { scroll-margin-top: 0; }
+}
+@media (max-width: 880px) {
+  .site-header { min-height: 0; padding-top: 9px; padding-bottom: 9px; }
+}
+
+/* Align regression body copy with the P in its title, not the 03B marker. */
+#regression .intro-copy {
+  margin-left: 30px;
+  max-width: min(950px, calc(100% - 30px));
+}
+@media (max-width: 720px) {
+  #regression .intro-copy {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+
+/* Center the explorer instructions and controls above the full-width chart. */
+#explorer .explorer-description {
+  max-width: 800px;
+  margin: -7px auto 22px;
+  text-align: center;
+}
+#explorer .explorer-topline { margin: 0 0 34px; }
+#explorer .anomaly-picker { justify-content: center; }
+#explorer .picker-note { text-align: center; }
+@media (max-width: 720px) {
+  #explorer .explorer-description { text-align: left; }
+  #explorer .anomaly-picker { justify-content: flex-start; }
+  #explorer .picker-note { text-align: left; }
+}
+
+/* Align the category filter to the right, matching the individual-tests filter. */
+#categories > .section-wrap > label[for="category-filter"] {
+  width: fit-content;
+  margin-left: auto;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  #categories > .section-wrap > label[for="category-filter"] {
+    margin-left: 0;
+  }
+}
