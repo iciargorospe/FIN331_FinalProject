@@ -31,48 +31,30 @@ client.execute()
 
 assert (OUTPUTS / "checkpoint1_sample.csv").exists()
 
-# Step 2: Prepare website data
-print("Step 2: Preparing website data...", flush=True)
+# Step 2: Regenerate the original prototype summary directly from its dataset
+# The finished website is built later, after the full-sample analyses.
+print("Step 2: Saving five-anomaly prototype summary...", flush=True)
 
-subprocess.run(
-    [sys.executable, str(ROOT / "prepare_data.py")],
-    cwd=ROOT,
-    check=True
+import pandas as pd
+
+prototype = pd.read_csv(OUTPUTS / "checkpoint1_sample.csv")
+comparison_periods = {
+    "Original Sample": "Original research sample",
+    "Pre-Publication Gap": "Pre-publication gap",
+    "Post-Publication": "Post-publication",
+}
+prototype_summary = (
+    prototype[prototype["period"].isin(comparison_periods)]
+    .groupby(["signalname", "period"], as_index=False)
+    .agg(observations=("ret", "size"), avg_monthly_return=("ret", "mean"))
 )
+prototype_summary["period"] = prototype_summary["period"].map(comparison_periods)
+prototype_summary[["signalname", "period", "observations", "avg_monthly_return"]].to_csv(
+    OUTPUTS / "period_summary.csv", index=False
+)
+assert (OUTPUTS / "period_summary.csv").exists()
 
-# Step 3: Save a results table
-print("Step 3: Saving results table...", flush=True)
-
-with (OUTPUTS / "explorer_data.json").open(
-    encoding="utf-8"
-) as f:
-    data = json.load(f)
-
-with (OUTPUTS / "period_summary.csv").open(
-    "w", newline="", encoding="utf-8"
-) as f:
-    writer = csv.writer(f)
-
-    writer.writerow([
-        "signalname", "period",
-        "observations", "avg_monthly_return"
-    ])
-
-    for anomaly in data["anomalies"]:
-        for period in [
-            "original_sample",
-            "gap",
-            "post_publication"
-        ]:
-            summary = anomaly["summary"][period]
-
-            writer.writerow([
-                anomaly["signal"],
-                summary["label"],
-                summary["observations"],
-                summary["mean_monthly_pct"]
-            ])
-
+# Step 3: Run the original prototype analyses
 # Step 4: Run our panel regression analysis
 print("Step 4: Running panel regressions...", flush=True)
 
@@ -204,5 +186,14 @@ subprocess.run(
 )
 
 assert (OUTPUTS / "full_sample_two_way_clustering.csv").exists()
+
+# Step 16: Build the final 209-anomaly website from the freshly generated results
+print("Step 16: Preparing final website data...", flush=True)
+subprocess.run(
+    [sys.executable, str(ROOT / "prepare_data.py")],
+    cwd=ROOT,
+    check=True
+)
+assert (OUTPUTS / "website_data.json").exists()
 
 print("Pipeline completed successfully!")
