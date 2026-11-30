@@ -296,3 +296,15 @@ td:first-child { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .overview-fill { transition: none; }
 }
+
+/* Keep the complete regression table at full section width instead of its grid's narrow first column. */
+#regression .table-scroll,
+#regression .table-note {
+  grid-column: 1 / -1;
+}
+#regression .table-scroll { margin-top: 18px; }
+#regression table { min-width: 680px; }
+#regression th:not(:first-child),
+#regression td:not(:first-child) { text-align: center; }
+#regression td:not(:first-child) { white-space: pre-line; line-height: 1.7; }
+#regression th { white-space: normal; line-height: 1.4; }
