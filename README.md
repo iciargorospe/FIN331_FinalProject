@@ -2,12 +2,13 @@
 
 **Team 7 | Lehigh University | FIN331: Data and AI in Finance**
 
-**Checkpoint 3:** Completed and merged into `main`
-**Checkpoint 4:** Final research development on `checkpoint4-v1`
+**Final research branch:** `main` (209-anomaly analysis, robustness checks, and interactive website)
 
 **Live Website:** https://iciargorospe.github.io/FIN331_FinalProject/
 
-**Note:** The 209-anomaly Checkpoint 3 analysis is on `main`. Our additional Checkpoint 4 robustness analyses, economic sensitivity tests, and final validation improvements are currently on `checkpoint4-v1`. The live website still displays our five-anomaly prototype and is being updated separately.
+**Repository and website source:** https://github.com/iciargorospe/FIN331_FinalProject
+
+The live GitHub Pages website presents the full 209-anomaly study. The code, saved results, tests, and supporting documentation are in this same repository. Historical checkpoint branches are retained for reference.
 
 ## Project Overview
 Our project investigates whether investment anomalies become less profitable after academic research about them is published.
@@ -20,7 +21,7 @@ We investigate three main research questions:
 2. Which types of anomalies are more likely to remain profitable?
 3. Does trading difficulty help explain which anomalies continue to perform well?
 
-Our Checkpoint 3 analysis addresses the first two questions. Our third question remains under development because we have not yet incorporated direct measures of trading difficulty.
+Our final analyses address the first question and explore differences across anomaly categories for the second. We investigated data for the third question, but could not reliably match actual trading-difficulty measures to our portfolios. We therefore report it as a limitation, not as an answered question.
 
 ## Data
 We use the October 2026 release (`202610`) of the Open Asset Pricing (OpenAP) dataset, developed by Andrew Chen and Tom Zimmermann.
@@ -124,7 +125,7 @@ We repeat the individual anomaly tests and Benjamini-Hochberg adjustment on thes
 
 This tests the sensitivity of our original-to-post comparisons to the selected observation windows. It does not independently retest the additional post-publication regression coefficient.
 
-## Checkpoint 3 Results
+## Primary Full-Sample Results
 ### Descriptive Results
 Average monthly returns, weighted equally across anomalies:
 
@@ -182,7 +183,7 @@ Using equally long original and post-publication observation windows:
 
 The overall descriptive pattern remains similar, although individual significance findings are sensitive to the observations selected.
 
-## Checkpoint 4 Research Extensions
+## Additional Analyses and Robustness Checks
 ### Full-Sample Trading-Cost Sensitivity
 We extended our hypothetical trading-cost analysis to all 209 anomalies.
 
@@ -240,11 +241,11 @@ We have not directly tested whether harder-to-trade anomalies experience smaller
 The investigation and limitations are documented in `specs_tried.md`.
 
 ## Reproducing Our Results
-The completed Checkpoint 3 analysis is available on main. The Checkpoint 4 extensions are currently on checkpoint4-v1.
+All final research and website files are on `main`. The commands below reproduce the outputs from the original OpenAP inputs when the data host is available.
 
 ### Step 1: Clone the Repository
 ```bash
-git clone --branch checkpoint4-v1 --single-branch https://github.com/iciargorospe/FIN331_FinalProject.git
+git clone https://github.com/iciargorospe/FIN331_FinalProject.git
 cd FIN331_FinalProject
 ```
 
@@ -258,7 +259,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-The pipeline runs 15 steps: six preserving the original prototype and nine building and analyzing the expanded sample.
+The pipeline runs 15 steps: it rebuilds the original five-anomaly prototype, constructs and analyzes the full 209-anomaly dataset, runs robustness checks, and generates `outputs/website_data.json` for the live website. `run_all.py` regenerates the final website data **after** the research outputs are built.
 
 The full-sample analysis generates:
 
@@ -344,7 +345,7 @@ Our original proof of concept used five anomalies:
 
 This prototype contained 4,454 anomaly-month observations, of which 3,524 were included in the three main comparison periods.
 
-The prototype code and website remain in the repository to preserve our earlier work.
+The historical prototype code and outputs remain in the repository to document the original proof of concept. The live website now presents the final full-sample analysis.
 
 The full-sample website is built with HTML, CSS, and JavaScript and reads `outputs/website_data.json`.
 
@@ -357,7 +358,7 @@ python3 -m http.server 4173
 
 Open `http://127.0.0.1:4173` in a browser. The preparation script writes `outputs/website_data.json` from saved CSV/GZIP outputs; it does not rerun or alter the underlying research methods.
 
-The live website has not yet been updated to display the full 209-anomaly analysis.
+The live website displays the complete 209-anomaly analysis, including interactive strategy exploration and downloadable result tables.
 
 ## Limitations
 Our findings do not establish that academic publication caused changes in anomaly returns.
@@ -381,12 +382,13 @@ Important limitations include:
 - `PROPOSAL.md`: Original research proposal.
 - `audits/`: Instructor audit materials and responses.
 
-## Remaining Work
-Before the final project submission, we plan to:
-1. Integrate full-sample results into the live interactive website.
-2. Merge the finalized Checkpoint 4 research into `main`.
-3. Complete an independent final audit.
-4. Finalize and rehearse the presentation.
+## Final Submission Status
+- Final research and interactive website are merged into `main`.
+- Computation checks performed through November 25 are documented above. The final updated pipeline ordering still needs a fresh-clone execution to verify this specific revision.
+- An independent final statistical/code review is pending.
+- The final presentation must be committed to this repository before submission.
+
+See `audits/final_requirements_review.md` for the requirements-focused review and remaining checks.
 
 ## Data Sources
 - Open Asset Pricing: https://www.openassetpricing.com/
@@ -394,3 +396,9 @@ Before the final project submission, we plan to:
 - Python package: https://pypi.org/project/openassetpricing/
 
 Our research is a course project and should not be interpreted as investment advice.
+
+## Threats to Validity and Audit Notes
+
+The main threats are historical sample selection/data mining, imprecise publication timing, changing market conditions, differences in portfolio construction, dependence among anomaly returns, and hypothetical rather than observed trading costs. The [Limitations](#limitations) section above explains these in detail. The causal impact of publication is **not identified** by our comparisons.
+
+For reproducibility and audits, `python verify_offline.py` independently regenerates eight full-sample output tables from the committed compressed analysis dataset; `python independent_hand_checks.py` checks selected calculations. These checks verify computations conditional on the supplied dataset, but do not prove the original downloaded source is error-free or that a causal interpretation is justified.
