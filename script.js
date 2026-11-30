@@ -18,7 +18,6 @@ fetch(DATA_URL)
   .then((data) => {
     window.explorerData = data;
     document.querySelector("#data-release").textContent = data.data_release;
-    document.querySelector("#data-release-footer").textContent = data.data_release;
     document.querySelectorAll(".dynamic-count").forEach((node) => {
       node.textContent = data.eligible_anomalies.toLocaleString();
     });
