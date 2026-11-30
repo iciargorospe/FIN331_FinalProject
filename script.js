@@ -102,6 +102,21 @@ function renderOverview(data) {
   const desc = data.descriptive;
   document.querySelector("#original-average").textContent = formatPct(desc.original_average_pct);
   document.querySelector("#post-average").textContent = formatPct(desc.post_average_pct);
+  const chartPeriods = [
+    ["original", desc.original_average_pct],
+    ["gap", desc.gap_average_pct],
+    ["post", desc.post_average_pct],
+  ];
+  const chartMax = Math.max(0, ...chartPeriods.map(([, value]) => value));
+  chartPeriods.forEach(([name, value]) => {
+    document.querySelector(`#bar-${name}`).style.width =
+      `${chartMax > 0 ? (Math.max(0, value) / chartMax) * 100 : 0}%`;
+    document.querySelector(`#bar-${name}-label`).textContent = formatPct(value);
+  });
+  document.querySelector("#overview-bars").setAttribute(
+    "aria-label",
+    `Equal-weighted mean monthly returns: original research sample ${formatPct(desc.original_average_pct)}, pre-publication gap ${formatPct(desc.gap_average_pct)}, post-publication ${formatPct(desc.post_average_pct)}.`
+  );
   document.querySelector("#declined-count").textContent =
     `${desc.declined_count.toLocaleString()} / ${data.eligible_anomalies.toLocaleString()}`;
 
