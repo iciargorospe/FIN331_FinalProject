@@ -308,3 +308,8 @@ td:first-child { font-weight: 700; }
 #regression td:not(:first-child) { text-align: center; }
 #regression td:not(:first-child) { white-space: pre-line; line-height: 1.7; }
 #regression th { white-space: normal; line-height: 1.4; }
+
+/* Keep the individual-tests table readable without forcing a 209-row scroll. */
+.table-more-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0 0; color: var(--muted); font-size: 13px; }
+.table-more-button { padding: 10px 15px; border: 1px solid var(--teal); background: var(--paper); color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }
+.table-more-button:hover, .table-more-button:focus-visible { background: var(--teal-soft); }
