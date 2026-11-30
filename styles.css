@@ -356,3 +356,13 @@ td:first-child { font-weight: 700; }
   #explorer .anomaly-picker select { width: 100%; }
   #explorer .picker-note { flex-basis: 100%; margin-bottom: 0; }
 }
+
+/* Final navigation and footer polish. */
+.site-header nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+.site-header nav a:focus-visible, .site-footer a:focus-visible { outline: 2px solid #91d4c7; outline-offset: 4px; }
+.site-footer { flex-wrap: wrap; align-items: center; }
+#data .intro-copy a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 880px) {
+  .site-header { align-items: flex-start; flex-direction: column; padding-top: 15px; padding-bottom: 15px; gap: 9px; }
+  .site-header nav { justify-content: flex-start; column-gap: 18px; row-gap: 8px; }
+}
