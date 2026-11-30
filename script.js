@@ -48,7 +48,14 @@ fetch(DATA_URL)
   });
 
 select.addEventListener("change", renderSelected);
-document.querySelector("#test-filter").addEventListener("change", () => renderTests(window.explorerData));
+document.querySelector("#test-filter").addEventListener("change", () => {
+  showAllTests = false;
+  renderTests(window.explorerData);
+});
+document.querySelector("#test-show-more").addEventListener("click", () => {
+  showAllTests = !showAllTests;
+  renderTests(window.explorerData);
+});
 document.querySelector("#category-filter").addEventListener("change", () => renderCategories(window.explorerData));
 window.addEventListener("resize", () => {
   if (window.explorerData) renderChart(findSelected());
@@ -131,6 +138,8 @@ function renderOverview(data) {
   document.querySelector("#bh-declines").textContent = data.individual_tests.bh_declines.toLocaleString();
 }
 
+let showAllTests = false;
+
 function renderTests(data) {
   const filter = document.querySelector("#test-filter").value;
   const filtered = data.anomalies.filter((anomaly) => {
@@ -140,7 +149,13 @@ function renderTests(data) {
     if (filter === "unsignificant") return !test.significant_after_BH;
     return true;
   });
-  appendRows("#tests-table", filtered.map((anomaly) => {
+  const visible = showAllTests ? filtered : filtered.slice(0, 15);
+  const count = document.querySelector("#test-rows-count");
+  count.textContent = `Showing ${visible.length} of ${filtered.length} matching anomalies`;
+  const moreButton = document.querySelector("#test-show-more");
+  moreButton.hidden = filtered.length <= 15;
+  moreButton.textContent = showAllTests ? "Show first 15" : "Show all matching anomalies";
+  appendRows("#tests-table", visible.map((anomaly) => {
     const test = anomaly.test;
     const result = test.significant_decline
       ? "BH-significant decline"
