@@ -326,3 +326,18 @@ td:first-child { font-weight: 700; }
   .method-intro, .analysis-intro { margin-left: 0; }
   .regression-guide { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
 }
+
+/* Searchable anomaly explorer and short, interpretation-first robustness intro. */
+.anomaly-picker { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: 12px 18px; }
+.anomaly-picker label { align-items: flex-start; flex-direction: column; gap: 5px; }
+.anomaly-picker input { width: min(270px, 70vw); padding: 10px 12px; border: 1px solid #99aaa7; background: var(--paper); color: var(--navy); font: inherit; }
+.anomaly-picker select { width: min(270px, 70vw); max-width: 270px; }
+.picker-note { flex-basis: 100%; text-align: right; color: var(--muted); font-size: 12px; }
+.explorer-insight { margin: 21px 0 0; padding: 16px 20px; border-left: 3px solid var(--teal); background: #e8eee8; color: var(--navy); font-size: 14px; }
+.robust-intro { max-width: 930px; margin: -8px 0 28px 38px; color: #42575e; }
+@media (max-width: 720px) {
+  .anomaly-picker { justify-content: flex-start; width: 100%; }
+  .anomaly-picker label, .anomaly-picker input, .anomaly-picker select { width: 100%; max-width: 100%; }
+  .picker-note { text-align: left; }
+  .robust-intro { margin-left: 0; }
+}
