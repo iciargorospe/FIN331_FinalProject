@@ -179,7 +179,7 @@
       <div class="section-heading"><span class="section-number">04</span><h2>Explore all anomalies</h2></div>
       <div class="explorer-topline">
         <p>Choose an anomaly to see its mean monthly long-short return by year and period-level summaries.</p>
-        <label for="anomaly-select">Anomaly <select id="anomaly-select" aria-label="Choose an anomaly"></select></label>
+        <div class="anomaly-picker"><label for="anomaly-search">Find a strategy <input id="anomaly-search" type="search" placeholder="Search 209 anomalies" autocomplete="off"></label><label for="anomaly-select">Anomaly <select id="anomaly-select" aria-label="Choose an anomaly"></select></label><span id="anomaly-match-count" class="picker-note" aria-live="polite"></span></div>
       </div>
       <div id="data-status" class="data-status" role="status" aria-live="polite"></div>
       <div id="explorer-content" hidden>
@@ -190,7 +190,8 @@
           <span><i class="legend-swatch post-swatch"></i>Post-publication</span>
         </div>
         <div class="chart-frame"><svg id="return-chart" role="img" aria-label="Annual average monthly long-short returns"></svg></div>
-        <p class="chart-caption">Each point is the arithmetic mean of the available monthly returns in that calendar year. Values are not compounded or annualized.</p>
+        <p class="chart-caption">Each point averages the monthly returns in that year (not annualized).</p>
+        <p class="explorer-insight" id="anomaly-insight" aria-live="polite"></p>
         <div class="stats-heading"><h3>Period summary</h3><span id="range-note"></span></div>
         <div class="table-scroll"><table>
           <thead><tr><th scope="col">Comparison period</th><th scope="col">Mean / month</th><th scope="col">Months</th></tr></thead>
@@ -203,12 +204,13 @@
     <section class="method-band" id="robustness">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">05</span><h2>Robustness and sensitivity</h2></div>
+        <p class="robust-intro"><strong>Do the results hold up under different assumptions?</strong> We checked different comparison windows, extreme returns, and statistical uncertainty. The broad decline generally remains, but the preferred regression still finds no statistically significant additional change after publication.</p>
 
         <div class="robust-grid">
           <article>
             <p class="eyebrow">Equal-length windows</p>
             <h3>Same number of observations</h3>
-            <p>For every anomaly, we compared the last N original-sample observations with the first N post-publication observations, where N was the smaller sample size.</p>
+            <p>We compared equally many months before and after publication for each anomaly, using the last original-sample months and first post-publication months.</p>
             <div class="stat-strip compact">
               <div><strong id="equal-declined">—</strong><span>declines</span></div>
               <div><strong id="equal-bh">—</strong><span>BH-significant declines</span></div>
@@ -219,7 +221,7 @@
           <article>
             <p class="eyebrow">Hypothetical trading costs</p>
             <h3>Economic sensitivity, not actual trading difficulty</h3>
-            <p>We subtract <strong>assumed</strong> monthly costs from post-publication gross returns. These scenarios are hypothetical and do not directly test trading difficulty or implementation costs.</p>
+            <p>We subtract <strong>hypothetical</strong> monthly trading costs to see how much profitability might remain. These are not measured costs or a direct test of trading difficulty.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Monthly assumption</th><th>Average net return</th><th>Anomalies with positive net returns</th></tr></thead>
               <tbody id="costs-table"></tbody>
@@ -229,7 +231,7 @@
           <article>
             <p class="eyebrow">Winsorized returns</p>
             <h3>Preferred panel regression</h3>
-            <p>Monthly returns were capped at pooled 1st and 99th percentiles, then the preferred model was rerun. The cutoffs and capped-observation counts come directly from the saved robustness output.</p>
+            <p>We limited extremely high and low monthly returns (at the 1st and 99th percentiles), then reran our preferred regression.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Coefficient</th><th>Original</th><th>Winsorized</th><th>Winsorized p</th></tr></thead>
               <tbody id="wins-table"></tbody>
@@ -239,7 +241,7 @@
           <article>
             <p class="eyebrow">Two-way clustering</p>
             <h3>Uncertainty across anomalies and time</h3>
-            <p>We compare calendar-month-only clustering with two-way clustering by anomaly and calendar month. The coefficients are unchanged.</p>
+            <p>We recalculated statistical uncertainty while accounting for similarities both within anomalies and across months. The estimated changes stay the same.</p>
             <div class="table-scroll"><table>
               <thead><tr><th>Coefficient</th><th>Month-only p</th><th>Two-way p</th></tr></thead>
               <tbody id="cluster-table"></tbody>
