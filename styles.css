@@ -263,3 +263,36 @@ td:first-child { font-weight: 700; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Full-sample visual explanation */
+.results-figure, .results-takeaway { grid-column: 1 / -1; }
+.results-figure { margin: 26px 0 0; padding: 28px 30px; border: 1px solid var(--rule); background: var(--paper); }
+.results-figure-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 23px; }
+.results-figure-heading h3 { margin: 0; color: var(--navy); font: 400 24px/1.2 var(--serif); }
+.results-figure-heading span { color: var(--muted); font-size: 12px; }
+.overview-bars { display: grid; gap: 18px; }
+.overview-bar-row { display: grid; grid-template-columns: minmax(165px, 1fr) minmax(120px, 2fr) 68px; align-items: center; gap: 16px; }
+.overview-bar-row > span { color: var(--navy); font-size: 13px; }
+.overview-bar-row strong { font-size: 17px; color: var(--navy); font-variant-numeric: tabular-nums; text-align: right; }
+.overview-track { height: 25px; background: #e9ece7; }
+.overview-fill { height: 100%; width: 0; transition: width .3s ease; }
+.sample-fill { background: var(--teal); }
+.gap-fill { background: var(--gold); }
+.post-fill { background: var(--navy); }
+.results-figure figcaption { margin-top: 22px; color: var(--muted); font-size: 12px; }
+.results-takeaway { margin-top: 18px; padding: 23px 28px; border-left: 4px solid var(--teal); background: #e8eee8; }
+.takeaway-eyebrow { color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.results-takeaway h3 { margin: 7px 0; color: var(--navy); font: 400 25px/1.3 var(--serif); }
+.results-takeaway p { max-width: 800px; margin: 0; font-size: 14px; color: #42575e; }
+@media (max-width: 720px) {
+  .results-figure { padding: 20px 17px; }
+  .results-figure-heading { display: block; }
+  .results-figure-heading span { display: block; margin-top: 7px; }
+  .overview-bar-row { grid-template-columns: 1fr 68px; gap: 6px 12px; }
+  .overview-bar-row > span { grid-column: 1 / -1; }
+  .overview-track { grid-column: 1; }
+  .results-takeaway { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-fill { transition: none; }
+}
