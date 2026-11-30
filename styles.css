@@ -366,3 +366,24 @@ td:first-child { font-weight: 700; }
   .site-header { align-items: flex-start; flex-direction: column; padding-top: 15px; padding-bottom: 15px; gap: 9px; }
   .site-header nav { justify-content: flex-start; column-gap: 18px; row-gap: 8px; }
 }
+
+/* Long-page navigation: persistent access without covering section headings. */
+.site-header { position: sticky; top: 0; z-index: 50; }
+main section[id] { scroll-margin-top: 85px; }
+#question { scroll-margin-top: 0; }
+@media (max-width: 880px) {
+  main section[id] { scroll-margin-top: 120px; }
+}
+
+/* Regression section: align its introduction with the heading, not an empty left column. */
+#regression { display: block; }
+#regression .section-heading { margin-bottom: 20px; }
+#regression .intro-copy { max-width: 950px; margin-bottom: 26px; }
+#regression .intro-copy p:last-child { margin-bottom: 0; }
+#regression .regression-guide { margin-top: 0; }
+
+/* Category summary: use the content width more naturally. */
+#categories .section-lead { max-width: 1020px; margin-bottom: 30px; }
+@media (max-width: 720px) {
+  #categories .section-lead { margin-left: 0; }
+}
