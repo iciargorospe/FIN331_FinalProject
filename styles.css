@@ -313,3 +313,16 @@ td:first-child { font-weight: 700; }
 .table-more-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0 0; color: var(--muted); font-size: 13px; }
 .table-more-button { padding: 10px 15px; border: 1px solid var(--teal); background: var(--paper); color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; }
 .table-more-button:hover, .table-more-button:focus-visible { background: var(--teal-soft); }
+
+/* Plain-language explanations, retaining the site's editorial layout. */
+.method-intro { max-width: 900px; margin: -12px 0 27px 38px; color: #42575e; }
+.method-intro p { margin: 0 0 12px; }
+.method-intro + .section-lead { margin-top: 0; margin-bottom: 25px; }
+.analysis-intro { max-width: 1000px; margin: -10px 0 25px 38px; color: #42575e; }
+.analysis-intro p { margin: 0 0 12px; }
+.regression-guide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 8px 0 0; padding: 20px 24px; background: #e8eee8; border-left: 3px solid var(--teal); }
+.regression-guide p { margin: 0; color: #42575e; font-size: 14px; }
+@media (max-width: 720px) {
+  .method-intro, .analysis-intro { margin-left: 0; }
+  .regression-guide { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+}
