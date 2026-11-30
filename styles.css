@@ -424,3 +424,9 @@ main section[id] { scroll-margin-top: 85px; }
   #explorer .anomaly-picker { justify-content: flex-start; }
   #explorer .picker-note { text-align: left; }
 }
+
+/* Align category filter with the explanatory copy under its heading. */
+#categories > .section-wrap > label[for="category-filter"] { margin-left: 38px; }
+@media (max-width: 720px) {
+  #categories > .section-wrap > label[for="category-filter"] { margin-left: 0; }
+}
