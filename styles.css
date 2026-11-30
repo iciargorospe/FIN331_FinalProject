@@ -425,5 +425,14 @@ main section[id] { scroll-margin-top: 85px; }
   #explorer .picker-note { text-align: left; }
 }
 
-/* Keep the economic-category filter aligned to the left side of the table. */
-#categories > .section-wrap > label[for="category-filter"] { margin-left: 0; }
+/* Align the category filter to the right, matching the individual-tests filter. */
+#categories > .section-wrap > label[for="category-filter"] {
+  width: fit-content;
+  margin-left: auto;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  #categories > .section-wrap > label[for="category-filter"] {
+    margin-left: 0;
+  }
+}
