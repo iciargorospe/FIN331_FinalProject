@@ -409,3 +409,18 @@ main section[id] { scroll-margin-top: 85px; }
     max-width: 100%;
   }
 }
+
+/* Center the explorer instructions and controls above the full-width chart. */
+#explorer .explorer-description {
+  max-width: 800px;
+  margin: -7px auto 22px;
+  text-align: center;
+}
+#explorer .explorer-topline { margin: 0 0 34px; }
+#explorer .anomaly-picker { justify-content: center; }
+#explorer .picker-note { text-align: center; }
+@media (max-width: 720px) {
+  #explorer .explorer-description { text-align: left; }
+  #explorer .anomaly-picker { justify-content: flex-start; }
+  #explorer .picker-note { text-align: left; }
+}
