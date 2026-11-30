@@ -109,7 +109,9 @@ function renderSelected() {
 }
 
 function formatPct(value) {
-  return value == null ? "—" : `${value.toFixed(2)}%`;
+  if (value == null) return "—";
+  const rounded = Math.abs(value) < 0.005 ? 0 : value;
+  return `${rounded.toFixed(2)}%`;
 }
 
 function formatP(value) {
