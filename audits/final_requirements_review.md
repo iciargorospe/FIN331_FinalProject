@@ -1,6 +1,6 @@
 # Final Requirements Review (November 30, 2026)
 
-**Scope:** Requirements-focused review against the professor's `00_FINAL_PROJECT_DESCRIPTION` notebook, with repository evidence from `main` and corrections on the `final-requirements-audit` branch. This is not a substitute for a fresh clean-environment rerun or an independent statistical audit.
+**Scope:** Requirements-focused review against the professor's `00_FINAL_PROJECT_DESCRIPTION` notebook, with repository evidence from `main` and corrections merged via [PR #11](https://github.com/iciargorospe/FIN331_FinalProject/pull/11). This is not a substitute for a fresh clean-environment rerun or an independent statistical audit.
 
 ## Required deliverables
 
@@ -10,7 +10,7 @@
 | Public-facing website | Present | `index.html`, `styles.css`, `script.js`, `outputs/website_data.json` and https://iciargorospe.github.io/FIN331_FinalProject/. The website has question, methods, analysis, downloads, and interactive exploration. |
 | Presentation | **Pending** | Add the final presentation file to this repository before submission. The instructor asks each teammate to contribute, a short demo, and a memorable research finding. |
 | Team GitHub repo | Present | Code, outputs, docs and source files are in the same repository. |
-| `README.md` | Updated on audit branch | Corrected stale branch/prototype statements, made `main` the default reproduction source, linked website and repo, and documented validity threats. |
+| `README.md` | Updated on `main` via PR #11 | Corrected stale branch/prototype statements, made `main` the default reproduction source, linked website and repo, and documented validity threats. |
 | One-command reproduction | **Source-order issue corrected; rerun pending** | `run_all.py` previously invoked `prepare_data.py` before the full-sample inputs existed and then read the obsolete prototype JSON. It now creates the prototype summary independently and prepares final website data after the full-sample outputs. Must rerun this revised version from a clean clone with OpenAP available. |
 | `specs_tried.md` | Present | The log documents specifications, sensitivity analyses, and the rejected trading-difficulty data match. Historical entries should not be rewritten retroactively. |
 | `STATUS.md` | Present | Includes checkpoint memos and subsequent progress; retain chronological history. |
@@ -25,14 +25,14 @@
 ### R1 — High priority: broken end-to-end pipeline sequencing
 **Finding:** Before this review, `run_all.py` executed `prepare_data.py` at Step 2, though the final website builder requires `full_sample_summary.csv`, `full_sample_tests.csv`, regression outputs, and other files produced much later. The script subsequently read `outputs/explorer_data.json`, which the newer `prepare_data.py` no longer generates.
 
-**Correction (audit branch):** Step 2 now builds the historic prototype period summary directly from `checkpoint1_sample.csv`, and final website generation runs as Step 15. `prepare_data.py` uses the freshly created `full_sample_analysis.csv` when available and the committed compressed snapshot otherwise. This avoids silently rebuilding website plots from a stale compressed dataset after a fresh run.
+**Correction (merged into `main` via PR #11):** Step 2 now builds the historic prototype period summary directly from `checkpoint1_sample.csv`, and final website generation runs as Step 15. `prepare_data.py` uses the freshly created `full_sample_analysis.csv` when available and the committed compressed snapshot otherwise. This avoids silently rebuilding website plots from a stale compressed dataset after a fresh run.
 
 **Verification required:** Install `requirements.txt` in a clean environment, run `python run_all.py` from the repo root with OpenAP available, and ensure each stage succeeds, including writing `outputs/website_data.json`. Then run `python verify_offline.py` and `python independent_hand_checks.py`. We have inspected the logic but have **not run this full procedure in this review**.
 
 ### R2 — High priority: outdated README / audit status
 **Finding:** The previous README described Checkpoint 4 as unmerged, said the website still showed the five-anomaly prototype, and instructed fresh clones to use `checkpoint4-v1`.
 
-**Correction (audit branch):** Updated README to reflect the final `main` site and 209-anomaly analysis; appended an evidence-based resolution of instructor finding B1 to `audits/05_audit_response.md`. Past checkpoint reports remain historical records.
+**Correction (merged into `main` via PR #11):** Updated README to reflect the final `main` site and 209-anomaly analysis; appended an evidence-based resolution of instructor finding B1 to `audits/05_audit_response.md`. Past checkpoint reports remain historical records.
 
 ### R3 — Required final deliverable: presentation file
 **Status:** Not yet in repository at the time of review. Commit the actual final slide deck before the course deadline. The instructor specifies a short class presentation with Q&A, a website demo, contributions from all members, and an emphasis on the main takeaway over development chronology. The prior instructor audit says to put URLs in **column G of the Team Projects sheet** and indicates a 9-minute or 10-minute limit depending on section; confirm your class section and current schedule.
@@ -57,7 +57,7 @@ python -m http.server 4173
 
 Open `http://localhost:4173`. Confirm the final site displays 209 anomalies, filters and downloads work, and summary values agree with saved CSVs. Note that `run_all.py` requires access to the Open Asset Pricing host, while `verify_offline.py` uses the committed compressed analysis panel without downloading OpenAP inputs.
 
-**Caution:** The first command checks out the current default `main` branch. Until this audit branch is merged, test the fixes using `git switch final-requirements-audit` after cloning, or test this branch explicitly.
+**Note:** These commands use the latest `main` branch, which now includes the requirements-audit fixes from PR #11. Full execution still needs verification in a clean environment with OpenAP access.
 
 ## Presentation recommendation
 
