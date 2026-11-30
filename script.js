@@ -84,6 +84,11 @@ function formatP(value) {
   return value.toFixed(4);
 }
 
+function formatPLabel(value) {
+  const formatted = formatP(value);
+  return formatted.startsWith("<") ? `p ${formatted}` : `p = ${formatted}`;
+}
+
 function formatPP(value) {
   if (value == null) return "—";
   return `${value >= 0 ? "+" : ""}${value.toFixed(2)} pp`;
@@ -184,10 +189,10 @@ function renderTests(data) {
 
 function renderRegressions(data) {
   const rows = data.regressions.map((item) => [
-    item.model,
-    `${formatPP(item.post_sample.coefficient)}\np = ${formatP(item.post_sample.p_value)}`,
-    `${formatPP(item.post_publication.coefficient)}\np = ${formatP(item.post_publication.p_value)}`,
-    `${formatPP(item.total.coefficient)}\np = ${formatP(item.total.p_value)}`,
+    item.model === "With Month FE" ? "Preferred model (with month controls)" : "Without month controls",
+    `${formatPP(item.post_sample.coefficient)}\n${formatPLabel(item.post_sample.p_value)}`,
+    `${formatPP(item.post_publication.coefficient)}\n${formatPLabel(item.post_publication.p_value)}`,
+    `${formatPP(item.total.coefficient)}\n${formatPLabel(item.total.p_value)}`,
   ]);
   appendRows("#regression-table", rows);
 }
