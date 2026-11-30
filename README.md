@@ -333,7 +333,7 @@ On November 25, 2026, we validated the updated 15-step pipeline using another fr
 
 We also expanded `verify_offline.py` to reproduce eight downstream full-sample output tables using the committed compressed dataset. All eight comparisons passed, and the independent Accruals hand calculation continued to match.
 
-These checks establish computational reproducibility of our reported analyses, not causal identification or independent validation of the source data.
+These checks support computational reproducibility of our reported analyses conditional on the downloaded dataset, but do not independently validate the source data or establish that publication caused changes in returns.
 
 ## Original Five-Anomaly Prototype
 Our original proof of concept used five anomalies:
@@ -397,8 +397,3 @@ See `audits/final_requirements_review.md` for the requirements-focused review an
 
 Our research is a course project and should not be interpreted as investment advice.
 
-## Threats to Validity and Audit Notes
-
-The main threats are historical sample selection/data mining, imprecise publication timing, changing market conditions, differences in portfolio construction, dependence among anomaly returns, and hypothetical rather than observed trading costs. The [Limitations](#limitations) section above explains these in detail. The causal impact of publication is **not identified** by our comparisons.
-
-For reproducibility and audits, `python verify_offline.py` independently regenerates eight full-sample output tables from the committed compressed analysis dataset; `python independent_hand_checks.py` checks selected calculations. These checks verify computations conditional on the supplied dataset, but do not prove the original downloaded source is error-free or that a causal interpretation is justified.
