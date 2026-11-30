@@ -3,7 +3,9 @@
 
 **Project:** Did Academic Research Kill the Anomalies?
 
-## B1 - Partially Fixed: Full-Sample Analysis Not on Main / Live Website Still Shows Prototype
+## B1 - Partially Fixed at Checkpoint 3: Full-Sample Analysis Not on Main / Live Website Still Shows Prototype
+
+**Final update (November 30, 2026): This finding is now fixed.** See [Final B1 Resolution](#final-b1-resolution--november-30-2026) below. The original checkpoint response is preserved for context.
 **Finding:** Our Checkpoint 3 analysis was available only through PR #6, while the `main` branch and live website still displayed our five-anomaly prototype.
 
 **Actions taken:**
