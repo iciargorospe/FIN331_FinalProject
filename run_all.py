@@ -3,8 +3,6 @@
 from pathlib import Path
 import subprocess
 import sys
-import csv
-import json
 
 import nbformat
 from nbclient import NotebookClient
@@ -31,50 +29,31 @@ client.execute()
 
 assert (OUTPUTS / "checkpoint1_sample.csv").exists()
 
-# Step 2: Prepare website data
-print("Step 2: Preparing website data...", flush=True)
+# Step 2: Regenerate the original prototype summary directly from its dataset
+# The finished website is built later, after the full-sample analyses.
+print("Step 2: Saving five-anomaly prototype summary...", flush=True)
 
-subprocess.run(
-    [sys.executable, str(ROOT / "prepare_data.py")],
-    cwd=ROOT,
-    check=True
+import pandas as pd
+
+prototype = pd.read_csv(OUTPUTS / "checkpoint1_sample.csv")
+comparison_periods = {
+    "Original Sample": "Original research sample",
+    "Pre-Publication Gap": "Pre-publication gap",
+    "Post-Publication": "Post-publication",
+}
+prototype_summary = (
+    prototype[prototype["period"].isin(comparison_periods)]
+    .groupby(["signalname", "period"], as_index=False)
+    .agg(observations=("ret", "size"), avg_monthly_return=("ret", "mean"))
 )
+prototype_summary["period"] = prototype_summary["period"].map(comparison_periods)
+prototype_summary[["signalname", "period", "observations", "avg_monthly_return"]].to_csv(
+    OUTPUTS / "period_summary.csv", index=False
+)
+assert (OUTPUTS / "period_summary.csv").exists()
 
-# Step 3: Save a results table
-print("Step 3: Saving results table...", flush=True)
-
-with (OUTPUTS / "explorer_data.json").open(
-    encoding="utf-8"
-) as f:
-    data = json.load(f)
-
-with (OUTPUTS / "period_summary.csv").open(
-    "w", newline="", encoding="utf-8"
-) as f:
-    writer = csv.writer(f)
-
-    writer.writerow([
-        "signalname", "period",
-        "observations", "avg_monthly_return"
-    ])
-
-    for anomaly in data["anomalies"]:
-        for period in [
-            "original_sample",
-            "gap",
-            "post_publication"
-        ]:
-            summary = anomaly["summary"][period]
-
-            writer.writerow([
-                anomaly["signal"],
-                summary["label"],
-                summary["observations"],
-                summary["mean_monthly_pct"]
-            ])
-
-# Step 4: Run our panel regression analysis
-print("Step 4: Running panel regressions...", flush=True)
+# Step 3: Run our panel regression analysis
+print("Step 3: Running panel regressions...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "regression_analysis.py")],
@@ -84,8 +63,8 @@ subprocess.run(
 
 assert (OUTPUTS / "prototype_regression_results.csv").exists()
 
-# Step 5: Run individual anomaly significance tests
-print("Step 5: Running anomaly significance tests...", flush=True)
+# Step 4: Run individual anomaly significance tests
+print("Step 4: Running anomaly significance tests...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "anomaly_tests.py")],
@@ -95,8 +74,8 @@ subprocess.run(
 
 assert (OUTPUTS / "prototype_anomaly_tests.csv").exists()
 
-# Step 6: Calculate economic magnitude and trading-cost sensitivity
-print("Step 6: Running economic analysis...", flush=True)
+# Step 5: Calculate economic magnitude and trading-cost sensitivity
+print("Step 5: Running economic analysis...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "economic_analysis.py")],
@@ -106,8 +85,8 @@ subprocess.run(
 
 assert (OUTPUTS / "prototype_economic_results.csv").exists()
 
-# Step 7: Build our full-sample analysis dataset
-print("Step 7: Building full-sample dataset...", flush=True)
+# Step 6: Build our full-sample analysis dataset
+print("Step 6: Building full-sample dataset...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "build_full_sample.py")],
@@ -117,8 +96,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_analysis.csv").exists()
 
-# Step 8: Generate full-sample descriptive results
-print("Step 8: Calculating full-sample summary statistics...", flush=True)
+# Step 7: Generate full-sample descriptive results
+print("Step 7: Calculating full-sample summary statistics...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_summary.py")],
@@ -128,8 +107,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_summary.csv").exists()
 
-# Step 9: Run full-sample statistical significance tests
-print("Step 9: Running full-sample significance tests...", flush=True)
+# Step 8: Run full-sample statistical significance tests
+print("Step 8: Running full-sample significance tests...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_tests.py")],
@@ -139,8 +118,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_tests.csv").exists()
 
-# Step 10: Run full-sample panel regressions
-print("Step 10: Running full-sample panel regressions...", flush=True)
+# Step 9: Run full-sample panel regressions
+print("Step 9: Running full-sample panel regressions...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_regression.py")],
@@ -150,8 +129,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_regression.csv").exists()
 
-# Step 11: Analyze differences across economic categories
-print("Step 11: Running full-sample category analysis...", flush=True)
+# Step 10: Analyze differences across economic categories
+print("Step 10: Running full-sample category analysis...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_categories.py")],
@@ -161,8 +140,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_categories.csv").exists()
 
-# Step 12: Run equal-length sample robustness analysis
-print("Step 12: Running equal-length robustness tests...", flush=True)
+# Step 11: Run equal-length sample robustness analysis
+print("Step 11: Running equal-length robustness tests...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_robustness.py")],
@@ -172,8 +151,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_robustness.csv").exists()
 
-# Step 13: Analyze full-sample economic magnitude and trading-cost sensitivity
-print("Step 13: Running full-sample economic analysis...", flush=True)
+# Step 12: Analyze full-sample economic magnitude and trading-cost sensitivity
+print("Step 12: Running full-sample economic analysis...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_economic.py")],
@@ -183,8 +162,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_economic.csv").exists()
 
-# Step 14: Test regression sensitivity to extreme monthly returns
-print("Step 14: Running winsorized regression robustness check...", flush=True)
+# Step 13: Test regression sensitivity to extreme monthly returns
+print("Step 13: Running winsorized regression robustness check...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_winsorized_regression.py")],
@@ -194,8 +173,8 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_winsorized_regression.csv").exists()
 
-# Step 15: Test sensitivity to two-way clustered standard errors
-print("Step 15: Running two-way clustering robustness check...", flush=True)
+# Step 14: Test sensitivity to two-way clustered standard errors
+print("Step 14: Running two-way clustering robustness check...", flush=True)
 
 subprocess.run(
     [sys.executable, str(ROOT / "full_sample_two_way_clustering.py")],
@@ -204,5 +183,14 @@ subprocess.run(
 )
 
 assert (OUTPUTS / "full_sample_two_way_clustering.csv").exists()
+
+# Step 15: Build the final 209-anomaly website from the freshly generated results
+print("Step 15: Preparing final website data...", flush=True)
+subprocess.run(
+    [sys.executable, str(ROOT / "prepare_data.py")],
+    cwd=ROOT,
+    check=True
+)
+assert (OUTPUTS / "website_data.json").exists()
 
 print("Pipeline completed successfully!")

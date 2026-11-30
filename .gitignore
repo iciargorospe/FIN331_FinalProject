@@ -1,0 +1,19 @@
+# Local Python and notebook artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated uncompressed research panel (recreated by the pipeline).
+# The committed compressed snapshot is intentionally retained for offline checks.
+outputs/full_sample_analysis.csv
+
+# Local development artifacts
+.DS_Store
+Thumbs.db
+.vscode/

@@ -51,8 +51,15 @@ def main():
 
     annual = defaultdict(list)
     import gzip
-    analysis_path = OUTPUTS / "full_sample_analysis.csv.gz"
-    with gzip.open(analysis_path, "rt", encoding="utf-8") as decompressed:
+    analysis_path = OUTPUTS / "full_sample_analysis.csv"
+    compressed_path = OUTPUTS / "full_sample_analysis.csv.gz"
+    # Use the newly generated CSV in a full run; support the committed GZIP
+    # snapshot when preparing the website without downloading OpenAP.
+    if analysis_path.exists():
+        analysis_source = analysis_path.open("r", encoding="utf-8", newline="")
+    else:
+        analysis_source = gzip.open(compressed_path, "rt", encoding="utf-8", newline="")
+    with analysis_source as decompressed:
         reader = csv.DictReader(decompressed)
         for row in reader:
             period = row["period"]
@@ -223,8 +230,11 @@ def main():
     } for row in two_way]
 
     anomaly_month_observations = 0
-    import gzip
-    with gzip.open(OUTPUTS / "full_sample_analysis.csv.gz", "rt", encoding="utf-8") as decompressed:
+    if analysis_path.exists():
+        count_source = analysis_path.open("r", encoding="utf-8", newline="")
+    else:
+        count_source = gzip.open(compressed_path, "rt", encoding="utf-8", newline="")
+    with count_source as decompressed:
         reader = csv.DictReader(decompressed)
         anomaly_month_observations = sum(1 for row in reader if row["period"] in (
             "Original Sample", "Pre-Publication Gap", "Post-Publication",
