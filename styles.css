@@ -341,3 +341,18 @@ td:first-child { font-weight: 700; }
   .picker-note { text-align: left; }
   .robust-intro { margin-left: 0; }
 }
+
+/* Explorer: keep the introduction directly below its title and controls together. */
+.explorer-description { max-width: 680px; margin: -9px 0 23px; color: #4c6065; }
+#explorer .explorer-topline { display: block; margin: 0 0 34px; }
+#explorer .anomaly-picker { justify-content: flex-start; align-items: flex-end; gap: 12px 18px; }
+#explorer .anomaly-picker label { min-width: 230px; }
+#explorer .anomaly-picker input,
+#explorer .anomaly-picker select { width: 270px; max-width: 100%; }
+#explorer .picker-note { flex-basis: auto; align-self: end; margin-bottom: 11px; text-align: left; }
+@media (max-width: 720px) {
+  #explorer .anomaly-picker label { min-width: 0; flex: 1 1 100%; }
+  #explorer .anomaly-picker input,
+  #explorer .anomaly-picker select { width: 100%; }
+  #explorer .picker-note { flex-basis: 100%; margin-bottom: 0; }
+}
