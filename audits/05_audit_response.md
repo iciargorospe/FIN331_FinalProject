@@ -69,3 +69,17 @@ We will continue developing the final project by:
 - Requesting a final independent audit before presentation day.
 
 We will continue distinguishing statistically significant associations from direct cause-and-effect and documenting limitations transparently.
+
+
+---
+
+## Final B1 Resolution — November 30, 2026
+
+The website-integration portion of B1, which was pending when this original response was written, has now been **fixed**.
+
+- We merged [PR #10](https://github.com/iciargorospe/FIN331_FinalProject/pull/10), the final website design and usability update, into `main`.
+- The live GitHub Pages site now uses `outputs/website_data.json` to display all **209 eligible anomalies** and the full-sample descriptive results, individual tests, panel regressions, categories, and robustness analyses.
+- The final dashboard includes an interactive anomaly explorer with search and linked per-anomaly results. It no longer identifies itself as the five-anomaly prototype.
+- We updated `README.md` to describe the final website and `main` branch.
+
+**Status of B1: Fixed.** B2 remains fixed through the committed compressed panel and `verify_offline.py`. The final pipeline-order correction and README updates are documented in `audits/final_requirements_review.md`; a fresh-clone rerun of those revisions remains a final verification task.
