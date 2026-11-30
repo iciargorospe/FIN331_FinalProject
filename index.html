@@ -45,7 +45,11 @@
     <section class="method-band" id="method">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">02</span><h2>Compare the right windows</h2></div>
-        <p class="section-lead">For each strategy, we compare returns across three distinct windows:</p>
+        <div class="method-intro">
+          <p>We started with <strong>212 Predictor signals</strong> from Open Asset Pricing. To make meaningful comparisons, we kept the <strong>209 anomalies</strong> with at least 24 monthly return observations in both the original research sample and after publication.</p>
+          <p><strong>Why three periods?</strong> Returns could start declining before a paper is published. Separating the years between the original study and publication helps us see <em>when</em> changes occur, rather than assuming publication caused them.</p>
+        </div>
+        <p class="section-lead">For each strategy, we compare monthly long-short returns across three periods:</p>
         <div class="timeline" aria-label="Three return comparison periods, with the publication year excluded">
           <div class="timeline-item sample"><span class="timeline-index">A</span><h3>Original research sample</h3><p>The years covered by the original study's reported sample, including both its first and last year.</p><span class="timeline-tag">In-sample</span></div>
           <div class="timeline-item gap"><span class="timeline-index">B</span><h3>Pre-publication gap</h3><p>The years after that sample ends and before the paper's publication year. We keep this interval separate.</p><span class="timeline-tag">Gap</span></div>
@@ -110,7 +114,10 @@
     <section class="method-band" id="inference">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">03A</span><h2>Individual tests and multiple testing</h2></div>
-        <p class="section-lead">Each anomaly was tested separately using a two-sided Newey-West test. Benjamini-Hochberg adjustment was then applied across all <span class="dynamic-count"></span> tests at the saved false discovery rate.</p>
+        <div class="analysis-intro">
+          <p>We tested each anomaly to see whether its average monthly return changed between the original sample and after publication. A <strong>p-value</strong> helps us judge whether a difference is statistically distinguishable from zero; we use 0.05 as our initial cutoff.</p>
+          <p>Because we ran <span class="dynamic-count"></span> separate tests, some could look significant just by chance. The <strong>Benjamini–Hochberg (BH) adjustment</strong> accounts for this multiple-testing problem using a 5% false discovery rate. We used two-sided tests with Newey–West standard errors (12 monthly lags).</p>
+        </div>
         <div class="stat-strip">
           <div><strong id="raw-significant">—</strong><span>significant before adjustment</span></div>
           <div><strong id="bh-significant">—</strong><span>BH-significant</span></div>
@@ -138,13 +145,17 @@
     <section class="intro section-wrap" id="regression">
       <div class="section-heading"><span class="section-number">03B</span><h2>Panel regressions</h2></div>
       <div class="intro-copy">
-        <p>The preferred specification includes anomaly fixed effects and calendar-month fixed effects, with standard errors clustered by calendar month. The post-sample indicator captures the change after the original sample; the post-publication indicator captures the additional change after publication.</p>
-        <p>The combined coefficient gives the overall original-to-post-publication change. These are associations, not estimates of causal publication effects.</p>
+        <p>Our regression asks a more specific question: <strong>did returns fall further after publication, beyond the decline already seen after the original research sample?</strong> It separates the change from the original sample to the pre-publication gap from the additional change after publication.</p>
+        <p>Our preferred model accounts for differences between anomalies and for market-wide changes in each calendar month (anomaly and calendar-month fixed effects; standard errors clustered by calendar month). These are statistical associations, not proof of cause and effect.</p>
+      </div>
+      <div class="regression-guide">
+        <p><strong>How to read this table:</strong> “After original sample” compares the original sample with the gap before publication. “Additional after publication” compares the post-publication period with that gap. “Overall change” combines both changes.</p>
+        <p><strong>Key result:</strong> In the preferred model, the additional change after publication is about +0.01 percentage points per month (p = 0.8837)—not statistically significant. The overall original-to-post decline is about −0.21 percentage points per month (p = 0.0111).</p>
       </div>
       <div class="table-scroll">
-        <table><thead><tr><th>Specification</th><th>Post-sample</th><th>Additional post-publication</th><th>Total original to post</th></tr></thead><tbody id="regression-table"></tbody></table>
+        <table><thead><tr><th>Model</th><th>After original sample</th><th>Additional after publication</th><th>Overall change</th></tr></thead><tbody id="regression-table"></tbody></table>
       </div>
-      <p class="table-note">Coefficients are percentage points per month. Values below the coefficient show p-values.</p>
+      <p class="table-note">Numbers are percentage-point changes in monthly returns (pp). P-values appear below estimates. “Preferred model” includes calendar-month fixed effects; both models include anomaly fixed effects.</p>
     </section>
 
     <section class="method-band" id="categories">
