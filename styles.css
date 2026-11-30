@@ -387,3 +387,25 @@ main section[id] { scroll-margin-top: 85px; }
 @media (max-width: 720px) {
   #categories .section-lead { margin-left: 0; }
 }
+
+/* Final spacing: slimmer sticky header without reducing navigation type size. */
+@media (min-width: 881px) {
+  .site-header { min-height: 56px; }
+  main section[id] { scroll-margin-top: 70px; }
+  #question { scroll-margin-top: 0; }
+}
+@media (max-width: 880px) {
+  .site-header { min-height: 0; padding-top: 9px; padding-bottom: 9px; }
+}
+
+/* Align regression body copy with the P in its title, not the 03B marker. */
+#regression .intro-copy {
+  margin-left: 60px;
+  max-width: min(950px, calc(100% - 60px));
+}
+@media (max-width: 720px) {
+  #regression .intro-copy {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
