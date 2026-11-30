@@ -19,6 +19,7 @@
       <a href="#robustness">Robustness</a>
       <a href="#data">Data</a>
       <a href="#limits">Limits</a>
+      <a href="https://github.com/iciargorospe/FIN331_FinalProject" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
 
@@ -161,7 +162,7 @@
     <section class="method-band" id="categories">
       <div class="section-wrap">
         <div class="section-heading"><span class="section-number">03C</span><h2>Economic category comparisons</h2></div>
-        <p class="section-lead">Category comparisons are exploratory averages across <span id="category-count"></span> economic categories. They are not formal tests of differences between categories.</p>
+        <p class="section-lead">We grouped anomalies into <span id="category-count"></span> economic categories to see which types declined more. Among categories with at least five anomalies, momentum and liquidity showed relatively large average declines, while external financing had a smaller decline. These are descriptive comparisons, not formal tests of differences between categories.</p>
         <label for="category-filter">Show
           <select id="category-filter">
             <option value="large">Categories with at least 5 anomalies</option>
@@ -254,7 +255,7 @@
     <section class="intro section-wrap" id="data">
       <div class="section-heading"><span class="section-number">06</span><h2>Data and downloads</h2></div>
       <div class="intro-copy">
-        <p>Data source: the October 2026 Open Asset Pricing release (<strong>202610</strong>), accessed with the <code>openassetpricing</code> Python package. We use published-signal metadata and monthly long-short returns from the original-paper portfolio collection.</p>
+        <p>We use the October 2026 <a href="https://www.openassetpricing.com/" target="_blank" rel="noopener noreferrer">Open Asset Pricing</a> release (<strong>202610</strong>). It provides publication dates by year, original research sample periods, economic categories, and monthly long-short portfolio returns. Our code and reproducibility instructions are available on <a href="https://github.com/iciargorospe/FIN331_FinalProject" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
       <div class="download-grid">
         <a href="outputs/full_sample_summary.csv" download>Full-sample summary <span>CSV</span></a>
@@ -273,14 +274,14 @@
         <div class="section-heading"><span class="section-number">07</span><h2>Limitations</h2></div>
         <div class="limits-copy">
           <p class="prototype-label">Full-sample results · Associational evidence</p>
-          <p>The project uses only anomalies meeting the saved eligibility rule. Publication year observations and observations before the original research sample are excluded because exact publication dates and common evaluation windows are unavailable.</p>
-          <p>Original-sample selection, different portfolio implementations, changing market conditions, data updates, and implementation choices may affect returns. Category comparisons are exploratory. Trading-cost scenarios are hypothetical; we have not directly tested actual trading difficulty or combined a direct trading-cost dataset with these returns.</p>
-          <p>Lower returns overall do not establish that publication caused the decline. In particular, the preferred panel regression identifies no additional statistically significant decline specifically after publication.</p>
+          <p>We study 209 eligible Predictor anomalies, not every strategy in the database. We exclude returns before each original research sample and during the publication year because exact publication dates are unavailable.</p>
+          <p>The original studies may have selected unusually strong historical results. Market conditions, portfolio construction, and sample differences can also affect returns. Category comparisons are descriptive, and our assumed trading costs are not measurements of actual trading difficulty.</p>
+          <p><strong>Bottom line:</strong> Returns declined, but our preferred regression did not find a statistically significant additional decline after publication. We cannot conclude that publication caused the decline, or that publication has no effect.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>FIN 331 · Group project</span><span>Data: <a href="https://www.openassetpricing.com/">Open Asset Pricing</a> · October 2026 release (202610)</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer"><span>Lehigh University · FIN 331 · Team 7</span><span>Source: <a href="https://www.openassetpricing.com/">Open Asset Pricing</a> · October 2026</span><span><a href="https://github.com/iciargorospe/FIN331_FinalProject">Code on GitHub</a> · <a href="#top">Back to top ↑</a></span></footer>
 </body>
 </html>
