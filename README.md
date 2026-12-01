@@ -159,9 +159,13 @@ All coefficients are measured in percentage points of monthly return.
 
 Our preferred specification includes calendar-month fixed effects.
 
-Under this specification, the overall decline remains statistically significant, but we do not detect an additional statistically significant decline specifically after publication.
+Under this specification, the overall decline remains statistically significant, but we do not detect an additional statistically significant decline specifically after publication. The additional post-publication estimate is imprecise: its 95% confidence interval runs from **−0.1206 to +0.1400 percentage points per month**. Thus, we cannot rule out a meaningful further decline or conclude that publication has no effect.
 
-This does not establish that publication has no effect. The analysis identifies associations rather than causal effects.
+The conclusion also depends on the model. Without calendar-month fixed effects, the additional change is −0.1477 pp/month (p = 0.0603); after winsorization it is statistically significant in that *nonpreferred* specification (p = 0.0252). In the preferred specification with month fixed effects, the additional change remains insignificant both before and after winsorization. These are associations, not causal publication effects.
+
+### Comparison with Previous Research
+
+McLean and Pontiff (2016), *Does Academic Research Destroy Stock Return Predictability?*, studied 97 return predictors and reported portfolio returns **26% lower out of sample** and **58% lower after publication** relative to original-sample returns. Our 209-anomaly descriptive comparison finds a roughly 55% original-to-post-publication decline, but the datasets, methods, and time periods differ. These percentages should not be treated as directly equivalent estimates of publication's causal effect. [Journal of Finance paper](https://doi.org/10.1111/jofi.12365).
 
 ### Economic Category Results
 We identified 35 economic categories, including 20 with at least five anomalies.
@@ -210,7 +214,7 @@ In our preferred model with anomaly and calendar-month fixed effects:
 
 Coefficients are percentage points of monthly return.
 
-The overall decline remains statistically significant, while the additional post-publication effect remains statistically insignificant. Extreme returns affect the magnitude of our estimates, and some findings in the model without calendar-month fixed effects are sensitive to winsorization.
+The overall decline remains statistically significant, while the additional post-publication change in the preferred model remains statistically insignificant. However, in the model **without** calendar-month fixed effects, the additional post-publication decline becomes statistically significant after winsorization (p = 0.0252). This specification sensitivity reinforces the uncertainty around a publication-specific change.
 
 Analysis: `full_sample_winsorized_regression.py`
 Output: `outputs/full_sample_winsorized_regression.csv`
