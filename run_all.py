@@ -107,6 +107,15 @@ subprocess.run(
 
 assert (OUTPUTS / "full_sample_summary.csv").exists()
 
+# Independent source-data verification: compare raw OpenAP BM portfolio returns
+# directly with the corresponding full-sample summary (audit M1).
+print("Verifying one full-sample strategy against original OpenAP downloads...", flush=True)
+subprocess.run(
+    [sys.executable, str(ROOT / "verify_full_sample_from_raw.py")],
+    cwd=ROOT,
+    check=True,
+)
+
 # Step 8: Run full-sample statistical significance tests
 print("Step 8: Running full-sample significance tests...", flush=True)
 

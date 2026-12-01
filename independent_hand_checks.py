@@ -1,4 +1,4 @@
-"""Independent spot-checks for FIN331 final project (exploratory, not yet committed).
+"""Independent spot-checks for FIN331 final project (committed validation).
 
 Run from the repository root after ``python run_all.py`` or ``python verify_offline.py``.
 Uses separate direct arithmetic to check selected entries; not a source-data audit.
