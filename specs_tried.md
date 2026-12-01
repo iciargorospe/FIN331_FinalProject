@@ -14,7 +14,6 @@ The following counts are **choices considered within each dimension**, not a sin
 
 The winsorized and two-way-clustered models were **exploratory checks added after reviewing the main results**, not separately prespecified confirmatory tests. All original results and unsuccessful approaches remain documented below.
 
-This file documents the analytical choices we make throughout our project. We will update it as we test additional approaches so that our final results do not selectively report only favorable findings.
 
 ## Checkpoint 1-2: Current Prototype
 **Sample:** Five anomalies (BM, IndIPO, Mom12m, Accruals, and AssetGrowth) from the Open Asset Pricing October 2026 release.
