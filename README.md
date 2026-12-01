@@ -323,8 +323,22 @@ On November 25, 2026, all nine independent spot-checks passed.
 
 These checks supplement our eight offline reproducibility comparisons. They provide independent arithmetic validation of selected results, but do not constitute an independent audit of the OpenAP source data or a complete re-estimation of every regression and covariance matrix.
 
+### Final Reproducibility Validation — December 1, 2026
+
+We cloned the `main` branch into a fresh Google Colab notebook and installed the pinned dependencies.
+
+**Commit tested:** `15aa47f9fdaf9a3a5fcdce6a42276ee1ef7b9bca`
+
+All verification commands completed successfully:
+
+- `python run_all.py` - Complete 15-step pipeline, including the independent raw OpenAP Book-to-Market verification.
+- `python verify_offline.py` - All eight downstream reproducibility checks passed.
+- `python independent_hand_checks.py` - All nine independent arithmetic checks passed.
+
+**Result:** The final analysis pipeline successfully reproduced from a fresh clone without manual code modifications.
+
 ### Historical Reproducibility Validation
-The following results describe historical checkpoint branches, not a completed fresh-clone verification of the final `main` branch after the audit-ordering fixes.
+The following results describe earlier checkpoint-branch validation runs. The final `main`-branch validation is documented above.
 
 On November 20, 2026, we cloned the `checkpoint3-v1` branch in a fresh Google Colab environment, installed the pinned dependencies, and successfully executed the entire 12-step pipeline.
 
@@ -391,8 +405,8 @@ Important limitations include:
 
 ## Final Submission Status
 - Final research and interactive website are merged into `main`.
-- Computation checks performed through November 25 are documented above. The final updated pipeline ordering still needs a fresh-clone execution to verify this specific revision.
-- An independent final statistical/code review by Claude was completed on November 30, 2026. Its high- and medium-priority findings are being addressed; a final fresh-clone pipeline run remains pending.
+- The final `main` branch passed a fresh-clone Google Colab pipeline run and all verification scripts on December 1, 2026 (tested commit `15aa47f9fdaf9a3a5fcdce6a42276ee1ef7b9bca`).
+- An independent statistical/code review by Claude was completed on November 30, 2026, and its high- and medium-priority findings have been addressed.
 - The final presentation must be committed to this repository before submission.
 
 See `audits/final_requirements_review.md` for the requirements-focused review and remaining checks.
