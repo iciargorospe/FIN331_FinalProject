@@ -6,6 +6,8 @@
 
 **Live Website:** https://iciargorospe.github.io/FIN331_FinalProject/
 
+**Final Presentation:** [Google Slides (editable)](https://docs.google.com/presentation/d/1R6xyKjikb5Z06KBVvdPfuve0PYq_3NYxVwiu-ZpY7m0/edit) | [PowerPoint in this repository](FIN331_FinalPresentation.pptx)
+
 **Repository and website source:** https://github.com/iciargorospe/FIN331_FinalProject
 
 The live GitHub Pages website presents the full 209-anomaly study. The code, saved results, tests, and supporting documentation are in this same repository. Historical checkpoint branches are retained for reference.
@@ -297,7 +299,7 @@ This verification does not require access to the Open Asset Pricing data host. T
 The pipeline also regenerates the original prototype outputs. The uncompressed `outputs/full_sample_analysis.csv` is recreated by a complete run, while the committed `.csv.gz` snapshot supports offline checks.
 
 ### Independent Full-Sample Check From Original Downloads
-The complete `run_all.py` pipeline also runs `verify_full_sample_from_raw.py` after it builds the full-sample summary. This independent check downloads OpenAP original-paper long-short returns and metadata for BM, classifies months from the raw dates, and checks the original, gap, and post-period counts and mean returns against the saved full-sample results. It requires live OpenAP access and has not yet been verified on a fresh clone.
+The complete `run_all.py` pipeline also runs `verify_full_sample_from_raw.py` after it builds the full-sample summary. This independent check downloads OpenAP original-paper long-short returns and metadata for BM, classifies months from the raw dates, and checks the original, gap, and post-period counts and mean returns against the saved full-sample results. It requires live OpenAP access and successfully passed the December 1, 2026 fresh-clone validation documented below.
 
 ### Independent Arithmetic Spot-Checks
 In addition to reproducing our existing results, we developed a separate audit script to independently check selected calculations throughout the research pipeline.
@@ -407,7 +409,8 @@ Important limitations include:
 - Final research and interactive website are merged into `main`.
 - The final `main` branch passed a fresh-clone Google Colab pipeline run and all verification scripts on December 1, 2026 (tested commit `15aa47f9fdaf9a3a5fcdce6a42276ee1ef7b9bca`).
 - An independent statistical/code review by Claude was completed on November 30, 2026, and its high- and medium-priority findings have been addressed.
-- The final presentation must be committed to this repository before submission.
+- The final five-slide presentation, including speaker notes, is committed as [`FIN331_FinalPresentation.pptx`](FIN331_FinalPresentation.pptx). The editable [Google Slides deck](https://docs.google.com/presentation/d/1R6xyKjikb5Z06KBVvdPfuve0PYq_3NYxVwiu-ZpY7m0/edit) is also linked above.
+- The project presentation/website link has been entered in the instructor's Google Sheet (confirmed by the team on December 1, 2026).
 
 See `audits/final_requirements_review.md` for the requirements-focused review and remaining checks.
 
